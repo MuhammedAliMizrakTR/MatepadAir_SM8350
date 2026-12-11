@@ -48,8 +48,24 @@ tools/dfcanary/push_and_run.sh   # cihaza it, info + xfrm modlarını çalışt�
 - `errno=22 (EINVAL)` → SA çerçevesi kabul edilmiyor, alg eksik olabilir →
   `CONFIG_CRYPTO_AES/CRYPTO_CBC` kontrolü.
 
-## 3. Sıradaki adım (P1)
+## 3. P1 CBC yazma motoru (p1canary)
 
-`info` + `xfrm` + `probe.sh` raporları toplandıktan sonra CBC yazma
-kanaryası (yalnızca kullanıcının kendi dosyasına) `docs/03-porting-plan.md`
-P1 spesifikasyonuna göre eklenir.
+```bash
+tools/p1canary/build.sh                 # host gcc + arm64 zig
+tools/p1canary/p1canary --selftest      # v5.4 esp_input simülatörü, 10/10
+```
+
+| Mod | Ne yapar | Risk |
+|-----|----------|------|
+| `--selftest` | AES-256 KAT, IV formülü (1000 vektör), paket düzeni, SPI/replay kapıları, vulnerable/patched kernel modeli, write-before-trim | yok (saf hesap) |
+| `--write FILE OFF HEX` | Tek 16 B CBC yazması: pread → IV → vmsplice/splice → doğrulama (SA port/spi/key gerekir) | yalnızca belirtilen dosya; P1 kanaryası |
+| `--verify FILE OFF HEX` | Doğrulama only | yok |
+
+SA kurulumu (encap socket + SPI + transform) Android `IpSecManager` ile
+yapılır — **public API 28+, izin gerekmez**; detay `docs/06`.
+
+## 4. Sıradaki adım
+
+probe + dfcanary raporları alındı → analiz `docs/06-cihazsiz-ve-sonraki-adimlar.md`.
+P1 için SA kurulum hattı (dex/apk) kuruluyor; `p1canary --write` cihazda
+`PASS` bastığında P2'ye (5.4.86 LKM) geçilir.

@@ -18,4 +18,5 @@ signing.properties
 
 # Yerel araçlar
 /tools/dfcanary/dfcanary
+/tools/p1canary/p1canary
 .DS_Store
