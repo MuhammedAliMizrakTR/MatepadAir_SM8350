@@ -1,0 +1,21 @@
+# Referans klonlar (harici, lisansları korunur — commit edilmez)
+/reference/
+
+# Probe raporları (cihaza özel, kişisel veri içerebilir)
+/reports/*
+!/reports/.gitkeep
+
+# Derleme çıktıları
+/out/
+/build/
+*.o
+*.ko
+*.apk
+*.jar
+gradle.properties
+keystore.jks
+signing.properties
+
+# Yerel araçlar
+/tools/dfcanary/dfcanary
+.DS_Store
