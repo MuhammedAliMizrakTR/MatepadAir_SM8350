@@ -1,5 +1,5 @@
 @echo off
-rem push_and_run.bat — dfcanary-arm64'yi cihaza itip info + xfrm modlarini calistirir.
+rem push_and_run.bat - dfcanary-arm64'yi cihaza itip info + xfrm modlarini calistirir.
 rem Kullanim:  tools\dfcanary\push_and_run.bat          (tek cihaz)
 rem            tools\dfcanary\push_and_run.bat <serial>  (coklu cihaz)
 setlocal
