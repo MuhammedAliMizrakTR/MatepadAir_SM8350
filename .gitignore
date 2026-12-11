@@ -20,3 +20,7 @@ signing.properties
 /tools/dfcanary/dfcanary
 /tools/p1canary/p1canary
 .DS_Store
+
+# Python cache
+__pycache__/
+*.pyc

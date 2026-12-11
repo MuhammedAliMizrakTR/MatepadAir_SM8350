@@ -419,6 +419,85 @@ static void rnd_bytes(uint8_t *p, size_t n)
         p[i] = (uint8_t)(rnd32() >> 24);
 }
 
+/* Long-running stress: N random IV roundtrips + N/10 multi-block sessions
+ * with fault injection (wrong SPI / replay) sprinkled in. Deterministic. */
+static int stress_test(unsigned long n)
+{
+    unsigned long i, ok_rounds = 0, ok_sessions = 0, injected = 0;
+    char note[128];
+    uint8_t key[32];
+
+    printf("== p1canary stress: %lu vectors ==\n", n);
+    rnd_bytes(key, 32);
+
+    for (i = 0; i < n; i++) {
+        uint8_t cur[16], des[16], iv[16], pkt[40], file[16];
+        rnd_bytes(cur, 16);
+        rnd_bytes(des, 16);
+        compute_iv(key, cur, des, iv);
+        build_packet(pkt, 0x77777777, (uint32_t)(i + 1), iv);
+        memcpy(pkt + 24, cur, 16);
+        memcpy(file, cur, 16);
+        sim_sa_t sa;
+        memset(&sa, 0, sizeof sa);
+        memcpy(sa.key, key, 32);
+        sa.spi = 0x77777777;
+        sa.vulnerable = 1;
+
+        /* fault injection every 64th vector: bad SPI then replay */
+        if ((i & 63UL) == 63UL) {
+            uint8_t save[16];
+            memcpy(save, file, 16);
+            pkt[0] ^= 0xff;                       /* corrupt SPI */
+            if (sim_esp_input(&sa, pkt, file, note, sizeof note) != SIM_BAD_SPI)
+                return fprintf(stderr, "stress: bad-spi detect failed at %lu\n", i), 1;
+            pkt[0] ^= 0xff;
+            if (sim_esp_input(&sa, pkt, file, note, sizeof note) != SIM_OK)
+                return fprintf(stderr, "stress: first write failed at %lu\n", i), 1;
+            if (sim_esp_input(&sa, pkt, file, note, sizeof note) != SIM_REPLAY)
+                return fprintf(stderr, "stress: replay detect failed at %lu\n", i), 1;
+            if (memcmp(file, des, 16) != 0)
+                return fprintf(stderr, "stress: content corrupt at %lu\n", i), 1;
+            injected++;
+            (void)save;
+            continue;
+        }
+        if (sim_esp_input(&sa, pkt, file, note, sizeof note) != SIM_OK ||
+            memcmp(file, des, 16) != 0)
+            return fprintf(stderr, "stress: roundtrip failed at %lu\n", i), 1;
+        ok_rounds++;
+    }
+
+    /* multi-block sessions */
+    unsigned long sessions = n / 10 + 1;
+    for (i = 0; i < sessions; i++) {
+        sim_sa_t sa;
+        memset(&sa, 0, sizeof sa);
+        rnd_bytes(sa.key, 32);
+        sa.spi = (uint32_t)(0x10000000UL + i);
+        sa.vulnerable = 1;
+        uint8_t file[16];
+        rnd_bytes(file, 16);
+        uint32_t s;
+        for (s = 1; s <= 5; s++) {
+            uint8_t des[16], iv[16], pkt[40];
+            rnd_bytes(des, 16);
+            compute_iv(sa.key, file, des, iv);
+            build_packet(pkt, sa.spi, s, iv);
+            memcpy(pkt + 24, file, 16);
+            if (sim_esp_input(&sa, pkt, file, note, sizeof note) != SIM_OK ||
+                memcmp(file, des, 16) != 0)
+                return fprintf(stderr, "stress: session %lu block %u failed\n",
+                               i, s), 1;
+        }
+        ok_sessions++;
+    }
+
+    printf("STRESS PASS: %lu rounds, %lu sessions (5 blocks each), "
+           "%lu fault injections\n", ok_rounds, ok_sessions, injected);
+    return 0;
+}
+
 static int selftest(void)
 {
     char buf[256];
@@ -764,6 +843,13 @@ int main(int argc, char **argv)
 
     if (!strcmp(argv[1], "--selftest"))
         return selftest();
+
+    if (!strcmp(argv[1], "--stress")) {
+        unsigned long n = 100000;
+        if (argc > 2) n = strtoul(argv[2], NULL, 0);
+        if (n < 1000) n = 1000;
+        return stress_test(n);
+    }
 
     if (!strcmp(argv[1], "--verify")) {
         if (argc != 5) { usage(argv[0]); return 2; }

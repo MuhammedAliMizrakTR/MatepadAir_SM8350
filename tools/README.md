@@ -64,8 +64,26 @@ tools/p1canary/p1canary --selftest      # v5.4 esp_input simülatörü, 10/10
 SA kurulumu (encap socket + SPI + transform) Android `IpSecManager` ile
 yapılır — **public API 28+, izin gerekmez**; detay `docs/06`.
 
-## 4. Sıradaki adım
+## 4. Test APK + test paketi (alpha 0.1)
 
-probe + dfcanary raporları alındı → analiz `docs/06-cihazsiz-ve-sonraki-adimlar.md`.
-P1 için SA kurulum hattı (dex/apk) kuruluyor; `p1canary --write` cihazda
-`PASS` bastığında P2'ye (5.4.86 LKM) geçilir.
+* **APK**: `tools/p1test/out/P1Test-alpha-0.1.apk` — tek Activity,
+  ekranda selftest + IpSecManager SA canary sonucu, rapor dosyası ve
+  `P1TEST` logcat etiketi. İmza: rastgele RSA-2048 (v1/JAR, saf Python
+  PKCS7). Detay `docs/07-test-apk-ve-alpha-01.md`.
+* **Yazıcılar**: `tools/p1test/pytool/` — `dex.py` (DEX035, sıfırdan),
+  `axml.py` (binary manifest), `appdef.py` (kaynak), `signv1.py`,
+  `build_apk.py`, `verify_apk.py` (24 kontrol: parse + openssl PKCS7 +
+  tamper). Bağımlılık: `androguard`, `pyaxmlparser`, `jdk4py`,
+  `cryptography`.
+* **Test paketi**: `tools/tests/run_tests.sh` → 11 test (selftest,
+  stress 50k, zig arm64, dfcanary, DEX roundtrip, APK derin verify,
+  bayt-tekrar üretilebilirlik) → `reports/host-test-report.txt`.
+* **adb raporu**: `tools/p1test/collect_adb_report.sh` / `.bat` →
+  `reports/p1test-device-report.txt`.
+
+## 5. Sıradaki adım
+
+Cihaz elde olduğunda: `collect_adb_report.*` → APK kur → SONUC satırı
+(PASS = vulnerable). `p1canary --write` cihazda `PASS` bastığında P2'ye
+(5.4.86 LKM) geçilir. Yamlı bulunursa HOS 3.0 dönüşü + yeniden tarama
+(aktif sürüm sonuçları bağlayıcıdır).
