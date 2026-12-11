@@ -131,7 +131,10 @@ DFRoot `exp.c` 40 baytlık bir UDP payload'ı üretir (`vmsplice` 24 B + `splice
 ```
 
 - `skb_to_sgvec` ESP başlangıcından itibaren okur; ciphertext `offset 24`'ten
-  başlar → 16 bayt hizası ✅ (`24 % 16 == 0`).
+  başlar (`esph 8 + IV 16`). **Not (p1canary selftest düzeltmesi):** bu offset
+  16'ya bölümense de gerekmez — `esp_input` önce esph+IV'yi lineer bölgeye
+  çeker, crypto walk rastgele sg offset'lerini işler; asıl şart cipher
+  **uzunluğunun** blok boyunun (16) katı olmasıdır.
 - Dosya bloğu **ilk ciphertext bloğudur** (`C₁`), `C₀ = IV`:
   `IV = AES-ECB-DEC(key, mevcut) XOR istenen` → decrypt yazımı hedef dosya
   sayfasına gider.
