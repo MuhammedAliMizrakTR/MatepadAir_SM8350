@@ -116,7 +116,7 @@ $hasCfg = Invoke-Adb -Parts @("shell", "test -f /proc/config.gz && echo YES || e
 if ("$hasCfg" -match "YES") {
     Say("--- anahtar config anahtarlari (y=degildir; '=m' veya eksik goreceksin) ---")
     $cfg = Invoke-Adb -Parts @("shell", "(zcat /proc/config.gz 2>/dev/null || gunzip -c /proc/config.gz) < /dev/null")
-    $keys = 'CONFIG_(INET_ESP|INET6_ESP|XFRM|XFRM_USER|USER_NS|CRYPTO_AUTHENC|CRYPTO_ECHAINIV|CRYPTO_AES|CRYPTO_CBC|CRYPTO_USER_API_AEAD|CRYPTO_USER_API_HASH|CRYPTO_GCM|AF_RXRPC|RXRPC|KPROBES|KALLSYMS|KALLSYMS_ALL|MODULES|MODULE_SIG|MODULE_SIG_FORCE|MODULE_FORCE_LOAD|MODVERSIONS|IKCONFIG|IKCONFIG_PROC|CFI|CFI_CLANG|CFI_PERMISSIVE|SHADOW_CALL_STACK|FUTEX|FUTEX_PI|SECURITY_SELINUX|SECURITY_SELINUX_DEVELOP|RANDOMIZE_BASE|UNPRIVILEGED_BPF_DISABLED)='
+    $keys = 'CONFIG_(INET_ESP|INET6_ESP|XFRM|XFRM_USER|USER_NS|CRYPTO_AUTHENC|CRYPTO_ECHAINIV|CRYPTO_AES|CRYPTO_CBC|CRYPTO_USER_API_AEAD|CRYPTO_USER_API_HASH|CRYPTO_GCM|AF_RXRPC|RXRPC|KPROBES|KALLSYMS|KALLSYMS_ALL|MODULES|MODULE_SIG|MODULE_SIG_FORCE|MODULE_FORCE_LOAD|MODULE_UNLOAD|MODVERSIONS|IKCONFIG|IKCONFIG_PROC|CFI|CFI_CLANG|CFI_PERMISSIVE|SHADOW_CALL_STACK|FUTEX|FUTEX_PI|SECURITY_SELINUX|SECURITY_SELINUX_DEVELOP|RANDOMIZE_BASE|UNPRIVILEGED_BPF_DISABLED)='
     $found = 0
     foreach ($line in ($cfg -split "`n")) {
         $l = ($line -replace "`r", "")
@@ -143,21 +143,23 @@ Sh "cat /sys/module/module/parameters/sig_enforce"
 # ---------------- E. Modul altyapisi ----------------
 Sec "E. MODUL ALTYAPISI (LKM stratejisi icin)"
 Sh "ls /vendor/lib/modules"
-Say "--- vermagic (ilk eslesen .ko; P2 hammaddesi) ---"
-Sh "grep -a -m1 -o vermagic=.* /vendor/lib/modules/*.ko"
+Say "--- vermagic (shell okuyamiyorsa bos kalir; vermagic uname+config'ten uretilir) ---"
+Sh "grep -a -m1 -o vermagic=.* /vendor/lib/modules/*.ko 2>/dev/null"
 Sh "cat /proc/modules"
 
 # ---------------- F. XFRM / ESP / crypto ----------------
+# Not: =y olanlar builtin'dir, /sys/module/<ad> her zaman olmayabilir;
+# kesin kanit config (Bolum C) + dfcanary xfrm NEWSA testidir.
 Sec "F. XFRM / ESP / CRYPTO MODULLERI"
-Sh "for m in esp4 esp6 xfrm_user authenc echainiv cbc aes algif_aead algif_hash af_alg rxrpc; do if [ -d /sys/module/$m ]; then echo $m=YUKLU; else echo $m=-; fi; done"
+Sh 'for m in esp4 esp6 xfrm_user authenc echainiv cbc aes algif_aead algif_hash af_alg rxrpc; do if [ -d /sys/module/$m ]; then echo $m=YUKLU; else echo $m=-; fi; done'
 Sh "ls /proc/net/xfrm_stat"
 
 # ---------------- G. Framework / zincir hedefleri ----------------
 Sec "G. FRAMEWORK / ZINCIR HEDEFLERI"
 Sh "service check ipsec"
 Sh "ls -l /apex/com.android.runtime/bin/crash_dump64"
-Say "--- olasi hook hedefleri (vendor .so, ilk 40) ---"
-Sh "ls /vendor/lib64/*.so"
+Say "--- olasi hook hedefleri (vendor .so, okunabilir ilk 40) ---"
+Sh "ls /vendor/lib64/*.so 2>/dev/null"
 Sh "ls /system/lib64/libc++.so /apex/com.android.runtime/lib64/libc++.so"
 Say "--- kurulu SU manager'lari ---"
 Sh "pm list packages | grep -i -E 'ksu|kernelsu|apatch|magisk|df.root|dirtyfrag'"
@@ -176,6 +178,19 @@ Sh "logcat -d -t 20"
 Sec "J. DEPOLAMA / YEDEK DURUMU"
 Sh "df -h /data"
 Say "!! HATIRLATMA: Exploit denemesinden ONCE HiSuite yedegi alin. Brick riski var."
+
+# ---------------- K. CAP SINIRLARI / HUAWEI DEBUG SURUCULERI ----------------
+Sec "K. CAP SINIRLARI / HUAWEI DEBUG SURUCULERI (P2 kapilari)"
+Say "--- init (pid1) capability'leri: CAP_SYS_MODULE (bit16) burada olmali ---"
+Sh "grep -E 'Cap(Prm|Eff|Bnd)' /proc/1/status"
+Say "--- sig_enforce dosya izinleri (yazilabilirlik P2'nin anahtari) ---"
+Sh "ls -l /sys/module/module/parameters/sig_enforce"
+Say "--- Huawei r* debug suruculeri: proc girisleri ---"
+Sh "ls -d /proc/r*"
+Say "--- Huawei r* debug suruculeri: dev node'lari ve izinleri ---"
+Sh "ls -l /dev/r*"
+Say "--- ek: /dev altindaki ozel node'lar (df, kmsg disi) ---"
+Sh "ls -l /dev/df /dev/dfr0 /dev/dfm0 /dev/dfINIT /dev/dfTP_OK"
 
 Say ""
 Say("======== PROVA BITTI ========")
