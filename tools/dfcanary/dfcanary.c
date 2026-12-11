@@ -37,6 +37,7 @@
 #include <sys/mman.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/time.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -382,6 +383,11 @@ static int cmd_xfrm(void)
     if (s < 0) {
         result(0, "netlink_xfrm_socket", strerror(errno));
         return 1;
+    }
+    /* ACK beklerken sonsuz askida kalmasin: 10sn alici zaman asimi */
+    {
+        struct timeval tv = { .tv_sec = 10, .tv_usec = 0 };
+        setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
     }
 
     int rc = xfrm_newpolicy(s);
