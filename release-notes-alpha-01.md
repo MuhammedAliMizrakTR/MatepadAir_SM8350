@@ -8,6 +8,10 @@ test sürümü**. Bootloader unlock mümkün olmadığı için DirtyFrag
 
 ## Bu sürümde ne var
 
+**İndirme:** [P1Test-alpha-0.1.apk](https://github.com/MuhammedAliMizrakTR/MatepadAir_SM8350/raw/main/tools/p1test/out/P1Test-alpha-0.1.apk)
+(depo içi yol: `tools/p1test/out/P1Test-alpha-0.1.apk` — release asset
+yüklemesi sandbox nedeniyle bu yayın için kapalıydı).
+
 ### 1. Test APK — `P1Test-alpha-0.1.apk`
 
 * Tek Activity, hepsi senkron (~1–2 s): cihazda açmanız yeterli.
