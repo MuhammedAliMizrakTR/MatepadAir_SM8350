@@ -35,6 +35,10 @@ Toplananlar:
 
 ## P1 — CBC yazma kanaryası (düşük riskli tam test)
 
+> **Durum: TAMAM ✓ (2026-12-12, `alpha 0.1 #17`)** — cihazda
+> `P1 CANARY PASS` / `PASS - cihaz YAZILABILIR (vulnerable)`.
+> Ayrıntı: [docs/08](08-p1-yazma-primitifi-kazanildi.md).
+
 Amaç: primitivi **kullanıcının kendi geçici dosyasına** kanıtlamak — hiçbir
 sistem dosyasına yazılmaz.
 
