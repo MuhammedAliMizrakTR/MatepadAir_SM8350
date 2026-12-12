@@ -31,6 +31,78 @@ APK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
 FAILURES = []
 
 
+# External framework API references used by the DEX, reviewed against
+# the Android SDK. A wrong descriptor (e.g. getExternalFilesDir(File)
+# instead of (String)) passes the ART verifier but dies with
+# NoSuchMethodError on device - this list pins every external method.
+EXT_GOLDEN = {
+    'Landroid/app/Activity;-><init>()V',
+    'Landroid/app/Activity;->getAssets()Landroid/content/res/AssetManager;',
+    'Landroid/app/Activity;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;',
+    'Landroid/app/Activity;->getFilesDir()Ljava/io/File;',
+    'Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;',
+    'Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V',
+    'Landroid/app/Activity;->setContentView(Landroid/view/View;)V',
+    'Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;',
+    'Landroid/net/IpSecAlgorithm;-><init>(Ljava/lang/String; [B)V',
+    'Landroid/net/IpSecManager$UdpEncapsulationSocket;->close()V',
+    'Landroid/net/IpSecManager$UdpEncapsulationSocket;->getPort()I',
+    'Landroid/net/IpSecManager;->allocateSecurityParameterIndex(Ljava/net/InetAddress;)Landroid/net/SecurityParameterIndex;',
+    'Landroid/net/IpSecManager;->openUdpEncapsulationSocket()Landroid/net/IpSecManager$UdpEncapsulationSocket;',
+    'Landroid/net/IpSecTransform$Builder;-><init>(Landroid/content/Context;)V',
+    'Landroid/net/IpSecTransform$Builder;->buildTransportModeTransform(Ljava/net/InetAddress; Landroid/net/SecurityParameterIndex;)Landroid/net/IpSecTransform;',
+    'Landroid/net/IpSecTransform$Builder;->setEncryption(Landroid/net/IpSecAlgorithm;)Landroid/net/IpSecTransform$Builder;',
+    'Landroid/net/IpSecTransform$Builder;->setIpv4Encapsulation(Landroid/net/IpSecManager$UdpEncapsulationSocket; I)Landroid/net/IpSecTransform$Builder;',
+    'Landroid/net/IpSecTransform;->close()V',
+    'Landroid/net/SecurityParameterIndex;->close()V',
+    'Landroid/net/SecurityParameterIndex;->getSpi()I',
+    'Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String;)I',
+    'Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V',
+    'Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V',
+    'Landroid/widget/LinearLayout;->setOrientation(I)V',
+    'Landroid/widget/TextView;-><init>(Landroid/content/Context;)V',
+    'Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V',
+    'Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V',
+    'Ljava/io/BufferedReader;->close()V',
+    'Ljava/io/BufferedReader;->readLine()Ljava/lang/String;',
+    'Ljava/io/File;-><init>(Ljava/io/File; Ljava/lang/String;)V',
+    'Ljava/io/File;-><init>(Ljava/lang/String;)V',
+    'Ljava/io/File;->getAbsolutePath()Ljava/lang/String;',
+    'Ljava/io/File;->setExecutable(Z Z)Z',
+    'Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V',
+    'Ljava/io/FileOutputStream;->close()V',
+    'Ljava/io/FileOutputStream;->write([B I I)V',
+    'Ljava/io/FileOutputStream;->write([B)V',
+    'Ljava/io/InputStream;->close()V',
+    'Ljava/io/InputStream;->read([B)I',
+    'Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V',
+    'Ljava/lang/Integer;->toString(I)Ljava/lang/String;',
+    'Ljava/lang/Integer;->toUnsignedString(I)Ljava/lang/String;',
+    'Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;',
+    'Ljava/lang/Process;->waitFor()I',
+    'Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V',
+    'Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;',
+    'Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;',
+    'Ljava/lang/String;->charAt(I)C',
+    'Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z',
+    'Ljava/lang/String;->equals(Ljava/lang/Object;)Z',
+    'Ljava/lang/String;->getBytes(Ljava/lang/String;)[B',
+    'Ljava/lang/StringBuilder;-><init>()V',
+    'Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;',
+    'Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;',
+    'Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;',
+    'Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;',
+    'Ljava/lang/StringBuilder;->toString()Ljava/lang/String;',
+    'Ljava/lang/System;->getProperty(Ljava/lang/String;)Ljava/lang/String;',
+    'Ljava/net/DatagramSocket;-><init>()V',
+    'Ljava/net/DatagramSocket;->close()V',
+    'Ljava/net/DatagramSocket;->getLocalPort()I',
+    'Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;',
+    'Ljava/security/SecureRandom;-><init>()V',
+    'Ljava/security/SecureRandom;->nextBytes([B)V',
+    'Ljava/util/Arrays;->fill([B B)V',
+}
+
 def check(name, ok, detail=""):
     tag = "PASS" if ok else "FAIL"
     print("[%s] %s%s" % (tag, name, (" - " + detail) if detail else ""))
@@ -118,6 +190,17 @@ def main():
                     tries = code.get_tries() if code else []
                     check("try/catch in " + mname, len(tries) >= 1,
                           "tries=%d" % len(tries))
+            ext = set()
+            for mid in d.get_methods():
+                mcls = mid.get_class_name()
+                if mcls.startswith("Lcom/matepadair/"):
+                    continue
+                ext.add((mcls + "->" + mid.get_name()
+                         + mid.get_descriptor()).replace(" ", ""))
+            want = {s.replace(" ", "") for s in EXT_GOLDEN}
+            check("external API golden list", ext == want,
+                  "extra=%s missing=%s" % (sorted(ext - want)[:4],
+                                           sorted(want - ext)[:4]))
     except Exception as e:
         check("androguard parses dex", False, repr(e))
 
