@@ -120,6 +120,11 @@ t11_apk_reproducible() {
   [ "$a1" = "$a2" ]
 }
 
+t12_modver_selftest() {
+  # P2 step-1 .ko analyzer: synthetic ET_REL parse (vermagic/__versions/UND)
+  python3 tools/p2/modver.py --selftest
+}
+
 # ---------- run ----------
 log "DirtyFrag Legacy host test suite"
 log "date: $(date -u +%FT%TZ)"
@@ -136,6 +141,7 @@ run_test "T08 dfcanary build + info probe"   t08_dfcanary
 run_test "T09 DEX smoke roundtrip"           t09_dex_smoke
 run_test "T10 APK build + deep verify"       t10_apk_build_verify
 run_test "T11 APK byte-reproducible"         t11_apk_reproducible
+run_test "T12 modver .ko selftest"           t12_modver_selftest
 
 log ""
 log "================================"
