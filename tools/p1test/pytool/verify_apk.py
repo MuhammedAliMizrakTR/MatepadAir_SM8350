@@ -100,6 +100,10 @@ def main():
                     if c.get_name() == "Lcom/matepadair/p1test/MainActivity;"]
         check("MainActivity class", len(main_cls) == 1)
         if main_cls:
+            fields = list(main_cls[0].get_fields())
+            fnames = sorted(f.get_name() for f in fields)
+            check("3 instance fields declared",
+                  fnames == ["mSb", "mTv", "mVerdict"], str(fnames))
             methods = {m.get_name(): m for m in main_cls[0].get_methods()}
             expected = ["<init>", "onCreate", "runAll", "show", "runCmd",
                         "saTest", "writeReport", "hex", "prepareBinary"]
