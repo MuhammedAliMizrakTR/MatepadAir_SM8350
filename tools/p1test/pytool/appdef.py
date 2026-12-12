@@ -442,7 +442,7 @@ def build_activity():
         insns=[
             ("insn", "const/4", "v0", 0),
             ("invoke-virtual", ("p0", ACT, "getExternalFilesDir",
-                                "(Ljava/io/File;)Ljava/io/File;",
+                                "(Ljava/lang/String;)Ljava/io/File;",
                                 ["p0", "v0"])),
             ("insn", "move-result-object", "v1"),
             ("if-nez", "v1", ("lab", "ok")),
