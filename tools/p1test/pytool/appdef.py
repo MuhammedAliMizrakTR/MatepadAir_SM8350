@@ -14,7 +14,8 @@ Encoding notes (verified by dex.py roundtrip):
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from dex import Dex, ClassDef, MethodDef, ACC_PUBLIC, ACC_STATIC
+from dex import (Dex, ClassDef, MethodDef, ACC_PUBLIC, ACC_STATIC,
+                 ACC_PRIVATE, ACC_CONSTRUCTOR)
 
 
 def split_desc(d: str):
@@ -116,10 +117,19 @@ def build_activity():
     d = Dex()
     cls = ClassDef(PKG_CLS, ACT)
 
+    # instance alanlar class_data'da DEKLARE edilmeli - yoksa iget/iput
+    # cozumleme NoSuchFieldError / VerifyError ile coker (alpha-0.1 dersi)
+    cls.instance_fields.append(("mSb", SB, ACC_PRIVATE))
+    cls.instance_fields.append(("mTv", "Landroid/widget/TextView;",
+                                ACC_PRIVATE))
+    cls.instance_fields.append(("mVerdict", "Ljava/lang/String;",
+                                ACC_PRIVATE))
+
     def add_method(name, params, regs, ins_size=None, base=None,
                    static=False, insns=(), catches=None):
         ret, pl = split_desc(params)
-        m = MethodDef(name, ret, pl, ACC_PUBLIC, _adapt(list(insns)),
+        access = ACC_PUBLIC | (ACC_CONSTRUCTOR if name == "<init>" else 0)
+        m = MethodDef(name, ret, pl, access, _adapt(list(insns)),
                       regs=regs, is_static=static, catches=catches)
         if static or name == "<init>":
             cls.direct.append(m)
