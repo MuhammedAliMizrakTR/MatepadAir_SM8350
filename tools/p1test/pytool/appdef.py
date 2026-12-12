@@ -91,7 +91,7 @@ def _adapt(insns):
 PKG_CLS = "Lcom/matepadair/p1test/MainActivity;"
 # Guncel build'in PR numarasi - ekranda gorunur, screenshot'tan surum
 # dogrulamasi yapilir (her yeni PR'da artirin!)
-BUILD_TAG = "#15"
+BUILD_TAG = "#16"
 ACT = "Landroid/app/Activity;"
 SB = "Ljava/lang/StringBuilder;"
 F_SB = (PKG_CLS, "mSb", SB)

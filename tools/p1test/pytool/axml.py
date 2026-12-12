@@ -56,6 +56,10 @@ def build_manifest() -> bytes:
     pool = [n for n, _ in RES_ATTRS] + [
         NS_URI, ANDROID,
         "manifest", "package", PKG,
+        # INTERNET izni ZORUNLU: Android'de izinsiz socket() -> EPERM
+        # (CONFIG_ANDROID_PARANOID_NETWORK, AID_INET) - IpSecManager
+        # openUdpEncapsulationSocket da socket acar
+        "uses-permission", "android.permission.INTERNET",
         "uses-sdk", "minSdkVersion", "targetSdkVersion",
         "application", LABEL,
         "activity", ACTIVITY,
@@ -137,6 +141,13 @@ def build_manifest() -> bytes:
         A(uri, idx["versionName"], idx[VERSION_NAME], TYPE_STRING,
           idx[VERSION_NAME]),
     ])
+    # <uses-permission android:name="android.permission.INTERNET"/>
+    xml += start_el("uses-permission", [
+        A(uri, idx["name"], idx["android.permission.INTERNET"], TYPE_STRING,
+          idx["android.permission.INTERNET"]),
+    ])
+    xml += end_el("uses-permission")
+
     # <uses-sdk minSdk=28 targetSdk=28/>
     xml += start_el("uses-sdk", [
         A(uri, idx["minSdkVersion"], NO_RES, TYPE_INT_DEC, 28),
@@ -196,6 +207,9 @@ def verify_axml(data: bytes) -> dict:
         "launcher": "android.intent.category.LAUNCHER" in xml,
         "version": VERSION_NAME in xml,
         "min_sdk": 'minSdkVersion="28"' in xml or "28" in xml,
+        # INTERNET izni yoksa socket() -> EPERM (SA testi SA_HATA verir)
+        "internet_permission": ("uses-permission" in xml
+                                and "android.permission.INTERNET" in xml),
     }
     # raw resource map values
     # find 0x0180 chunk
