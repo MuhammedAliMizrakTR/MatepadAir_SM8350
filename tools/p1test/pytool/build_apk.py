@@ -1,6 +1,11 @@
-"""Build the P1 test APK: binary manifest + DEX + libp1canary.so, v1 signed.
+"""Build the P1 test APK: binary manifest + DEX + assets/p1canary, v1 signed.
 
 Output: tools/p1test/out/P1Test-alpha-0.1.apk
+
+The arm64 binary ships as an ASSET (never under lib/): install can then
+never fail with INSTALL_FAILED_NO_MATCHING_ABIS, and prepareBinary()
+copies it into filesDir (app_data_file - SELinux execute_no_trans is
+allowed there) and chmod +x before execution.
 """
 
 import os
@@ -44,7 +49,7 @@ def main():
     with zipfile.ZipFile(APK, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(zi("AndroidManifest.xml"), manifest)
         z.writestr(zi("classes.dex"), dex)
-        z.writestr(zi("lib/arm64/libp1canary.so"), arm)
+        z.writestr(zi("assets/p1canary"), arm)
 
     info = signv1.sign_apk(APK)
 

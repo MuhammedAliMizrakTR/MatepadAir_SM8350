@@ -1,7 +1,7 @@
 """DEX source for com.matepadair.p1test MainActivity (P1 test app).
 
 Single synchronous Activity: onCreate builds the UI, runs all tests
-inline (selftest + XFRM SA canary via libp1canary.so), shows PASS/FAIL
+inline (selftest + XFRM SA canary via assets/p1canary), shows PASS/FAIL
 on screen, writes p1-test-report.txt and logcat tag P1TEST.
 
 Encoding notes (verified by dex.py roundtrip):
@@ -70,7 +70,8 @@ def _adapt(insns):
                         ("meth", owner, name, ret, params), list(regs)))
             continue
         if it[0] in ("if-eqz", "if-nez", "if-eq", "if-ne", "if-ge",
-                     "if-gt", "if-le"):
+                     "if-gt", "if-le", "if-ltz", "if-gtz", "if-gez",
+                     "if-lez"):
             out.append(("insn", it[0]) + tuple(it[1:]))
             continue
         if it[0] == "goto":
@@ -263,19 +264,9 @@ def build_activity():
             ("insn", "move-result-object", "v2"),
             ("invoke-virtual", ("p0", PKG_CLS, "show",
                                 "(Ljava/lang/String;)V", ["p0", "v2"])),
-            # bin path
-            ("invoke-virtual", ("p0", ACT, "getApplicationInfo",
-                                "()Landroid/content/pm/ApplicationInfo;",
-                                ["p0"])),
-            ("insn", "move-result-object", "v1"),
-            ("insn", "iget-object", "v2", ("field",
-                                           "Landroid/content/pm/ApplicationInfo;",
-                                           "nativeLibraryDir",
-                                           "Ljava/lang/String;")),
-            ("insn", "const-string", "v3", ("str", "/libp1canary.so")),
-            ("invoke-virtual", ("v2", "Ljava/lang/String;", "concat",
-                                "(Ljava/lang/String;)Ljava/lang/String;",
-                                ["v2", "v3"])),
+            # bin path: assets/p1canary -> filesDir (ABI'siz, SELinux guvenli)
+            ("invoke-virtual", ("p0", PKG_CLS, "prepareBinary",
+                                "()Ljava/lang/String;", ["p0"])),
             ("insn", "move-result-object", "v2"),
             ("insn", "new-instance", "v3", ("type", "Ljava/io/File;")),
             ("invoke-direct", ("v3", "Ljava/io/File;", "<init>",
@@ -477,6 +468,73 @@ def build_activity():
             ("return-void",),
         ])
 
+    # ---------- prepareBinary: assets/p1canary -> filesDir, chmod +x
+    # (APK'da lib/ yok: kurulumda ABI/extract sorunu yasanmaz; filesDir
+    #  app_data_file oldugundan SELinux execute_no_trans izni mevcuttur)
+    cls.add_method(
+        name="prepareBinary", params="()Ljava/lang/String;", regs=16,
+        ins_size=1, base=15,
+        insns=[
+            ("label", "try_start"),
+            ("insn", "new-instance", "v0", ("type", "Ljava/io/File;")),
+            ("invoke-virtual", ("p0", ACT, "getFilesDir",
+                                "()Ljava/io/File;", ["p0"])),
+            ("insn", "move-result-object", "v1"),
+            ("insn", "const-string", "v3", ("str", "p1canary")),
+            ("invoke-direct", ("v0", "Ljava/io/File;", "<init>",
+                               "(Ljava/io/File;Ljava/lang/String;)V",
+                               ["v0", "v1", "v3"])),
+            # in = getAssets().open("p1canary")
+            ("invoke-virtual", ("p0", ACT, "getAssets",
+                                "()Landroid/content/res/AssetManager;",
+                                ["p0"])),
+            ("insn", "move-result-object", "v2"),
+            ("invoke-virtual", ("v2", "Landroid/content/res/AssetManager;",
+                                "open",
+                                "(Ljava/lang/String;)Ljava/io/InputStream;",
+                                ["v2", "v3"])),
+            ("insn", "move-result-object", "v4"),
+            # fos = new FileOutputStream(out)
+            ("insn", "new-instance", "v5", ("type", FILE_OUTPUT_STREAM)),
+            ("invoke-direct", ("v5", FILE_OUTPUT_STREAM, "<init>",
+                               "(Ljava/io/File;)V", ["v5", "v0"])),
+            # buf = new byte[4096]; off = 0
+            ("insn", "const/16", "v7", 4096),
+            ("insn", "new-array", "v6", "v7", ("type", "[B")),
+            ("insn", "const/4", "v9", 0),
+            ("label", "loop"),
+            ("invoke-virtual", ("v4", "Ljava/io/InputStream;", "read",
+                                "([B)I", ["v4", "v6"])),
+            ("insn", "move-result", "v8"),
+            ("if-lez", "v8", ("lab", "done")),
+            ("invoke-virtual", ("v5", FILE_OUTPUT_STREAM, "write",
+                                "([BII)V", ["v5", "v6", "v9", "v8"])),
+            ("goto", ("lab", "loop")),
+            ("label", "done"),
+            ("invoke-virtual", ("v5", FILE_OUTPUT_STREAM, "close", "()V",
+                                ["v5"])),
+            ("invoke-virtual", ("v4", "Ljava/io/InputStream;", "close",
+                                "()V", ["v4"])),
+            # out.setExecutable(true, false)
+            ("insn", "const/4", "v8", 1),
+            ("invoke-virtual", ("v0", "Ljava/io/File;", "setExecutable",
+                                "(ZZ)Z", ["v0", "v8", "v9"])),
+            ("insn", "move-result", "v10"),
+            ("invoke-virtual", ("v0", "Ljava/io/File;", "getAbsolutePath",
+                                "()Ljava/lang/String;", ["v0"])),
+            ("insn", "move-result-object", "v11"),
+            ("label", "try_end"),
+            ("return-object", "v11"),
+            ("label", "handler"),
+            ("insn", "move-exception", "v12"),
+            # bos don -> runCmd "HATA:" basar (crash yok)
+            ("insn", "const-string", "v11", ("str", "")),
+            ("return-object", "v11"),
+        ],
+        catches=("try_start", "try_end",
+                 [("Ljava/lang/Throwable;", "handler")]),
+    )
+
     # ---------- hex static  regs=14, ins=1, p0=v13
     cls.add_method(
         name="hex", params="([B)Ljava/lang/String;", regs=14, ins_size=1,
@@ -641,17 +699,9 @@ def _sa_test_insns():
     S += [
         ("insn", "const/16", "v15", 13),
         ("insn", "new-array", "v14", "v15", ("type", "[Ljava/lang/String;")),
-        # cmd[0] = nativeLibraryDir + "/libp1canary.so"
-        ("invoke-virtual", ("p0", ACT, "getApplicationInfo",
-                            "()Landroid/content/pm/ApplicationInfo;", ["p0"])),
-        ("insn", "move-result-object", "v16"),
-        ("insn", "iget-object", "v16",
-         ("field", "Landroid/content/pm/ApplicationInfo;",
-                  "nativeLibraryDir", "Ljava/lang/String;")),
-        ("insn", "const-string", "v17", ("str", "/libp1canary.so")),
-        ("invoke-virtual", ("v16", "Ljava/lang/String;", "concat",
-                            "(Ljava/lang/String;)Ljava/lang/String;",
-                            ["v16", "v17"])),
+        # cmd[0] = filesDir/p1canary (prepareBinary asset'tan kopyalar)
+        ("invoke-virtual", ("p0", PKG_CLS, "prepareBinary",
+                            "()Ljava/lang/String;", ["p0"])),
         ("insn", "move-result-object", "v16"),
         idx_reg(0, "v19"),
         ("insn", "aput-object", "v16", "v14", "v19"),

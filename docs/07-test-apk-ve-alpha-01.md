@@ -11,7 +11,7 @@
 | **Test APK** | `tools/p1test/out/P1Test-alpha-0.1.apk` | rastgele RSA-2048 anahtarıyla imzalı (v1/JAR), hedef SDK 28 |
 | **adb raporu betiği** | `tools/p1test/collect_adb_report.sh` (Linux/macOS), `tools/p1test/collect_adb_report.bat` (Windows) | tek komutla cihaz raporunu `reports/` altına yazar |
 | **Test paketi** | `tools/tests/run_tests.sh` | 11 test, hepsi çevrimdışı, `reports/host-test-report.txt` |
-| p1canary (arm64) | `tools/p1canary/p1canary-arm64` | APK'nin içinde `lib/arm64/libp1canary.so` olarak da var |
+| p1canary (arm64) | `tools/p1canary/p1canary-arm64` | APK içinde `assets/p1canary` olarak (ABI'siz) — ilk açılışta `filesDir`'e kopyalanıp `+x` verilir |
 
 ### Test paketi (11/11 PASS)
 

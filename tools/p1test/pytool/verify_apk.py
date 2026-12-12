@@ -70,9 +70,12 @@ def main():
     check("zip integrity", bad is None, bad or "")
     names = set(z.namelist())
     for req in ("AndroidManifest.xml", "classes.dex",
-                "lib/arm64/libp1canary.so", "META-INF/MANIFEST.MF",
+                "assets/p1canary", "META-INF/MANIFEST.MF",
                 "META-INF/CERT.SF", "META-INF/CERT.RSA"):
         check("entry " + req, req in names)
+    # lib/ entries make install ABI-dependent (INSTALL_FAILED_NO_MATCHING_ABIS)
+    check("no lib/ entries (ABI-proof)",
+          not any(n.startswith("lib/") for n in names))
 
     # ---- dex
     dex = z.read("classes.dex")
@@ -99,7 +102,7 @@ def main():
         if main_cls:
             methods = {m.get_name(): m for m in main_cls[0].get_methods()}
             expected = ["<init>", "onCreate", "runAll", "show", "runCmd",
-                        "saTest", "writeReport", "hex"]
+                        "saTest", "writeReport", "hex", "prepareBinary"]
             missing = [m for m in expected if m not in methods]
             check("expected methods", not missing, str(missing))
             total = sum(len(list(m.get_instructions()))
@@ -121,9 +124,9 @@ def main():
     except Exception as e:
         check("axml content+resource-map", False, repr(e))
 
-    # ---- native lib
-    arm = z.read("lib/arm64/libp1canary.so")
-    check("ELF64 aarch64",
+    # ---- native binary (shipped as asset, not as a native lib)
+    arm = z.read("assets/p1canary")
+    check("ELF64 aarch64 asset",
           arm[:4] == b"\x7fELF" and arm[4] == 2 and arm[18:20] == b"\xb7\x00")
 
     # ---- v1 signature
