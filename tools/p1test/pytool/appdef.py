@@ -9,6 +9,9 @@ Encoding notes (verified by dex.py roundtrip):
   - invoke 35c: [op, (A<<4)|G, idx_lo, idx_hi, (D<<4)|C, (F<<4)|E]
   - aget-byte/aput-byte mask sign extension manually (const/16 255 + and-int)
   - params are addressed p0.. after locals (base = regs - ins_size)
+  - 35c/22c/22t/11n/12x registers are 4-bit NIBBLES (max v15): keep
+    regs<=16 for instance methods so p0<=v15, locals<=v14 (dex.py
+    encode raises otherwise - v19 silently truncated to v3 on device)
 """
 
 import sys, os
@@ -152,8 +155,9 @@ def build_activity():
         name="onCreate", params="(Landroid/os/Bundle;)V", regs=16, ins_size=2,
         base=14,
         insns=[
-            ("invoke-direct", ("p0", ACT, "<init>",
-                               "(Landroid/os/Bundle;)V", ["p0", "p1"])),
+            # super.onCreate(savedInstanceState) - zorunlu (SuperNotCalled)
+            ("invoke-super", ("p0", ACT, "onCreate",
+                              "(Landroid/os/Bundle;)V", ["p0", "p1"])),
             # root = new LinearLayout(this); orientation VERTICAL
             ("insn", "new-instance", "v0",
              ("type", "Landroid/widget/LinearLayout;")),
@@ -233,9 +237,9 @@ def build_activity():
             ("return-void",),
         ])
 
-    # ---------- runAll()V  regs=20, ins=1, p0=v19
+    # ---------- runAll()V  regs=16, ins=1, p0=v15  (35c nibble: p0<=v15!)
     cls.add_method(
-        name="runAll", params="()V", regs=20, ins_size=1, base=19,
+        name="runAll", params="()V", regs=16, ins_size=1, base=15,
         insns=[
             ("insn", "const-string", "v0",
              ("str", "=== P1 TEST RAPORU (alpha 0.1) ===\n")),
@@ -426,7 +430,7 @@ def build_activity():
 
     # ---------- saTest()V  regs=26, ins=1, p0=v25  (try/catch Throwable)
     cls.add_method(
-        name="saTest", params="()V", regs=26, ins_size=1, base=25,
+        name="saTest", params="()V", regs=16, ins_size=1, base=15,
         insns=_sa_test_insns(),
         catches=("try_start", "try_end",
                  [("Ljava/lang/Throwable;", "handler")]),
@@ -823,7 +827,44 @@ def _sa_test_insns():
                             "(Ljava/lang/String;)V", ["p0", "v16"])),
         ("return-void",),
     ]
-    return S
+
+    # DEX35c (invoke) / 22c (iget-iput) / 22t register operands are 4-bit
+    # nibbles (max v15) and every register must be < regs(16); p0 lands on
+    # v15. Compress the high scratch registers into free low slots:
+    REN = {
+        "v15": "v0",    # new-array size scratch (v0 free after getSystemService)
+        "v16": "v12",   # cmd/handler scratch (v12 free after desired loop)
+        "v19": "v13",   # cmd index (v13 free after desired loop)
+        "v20": "v1",    # runCmd output (v1 free after SPI alloc)
+        "v21": "v2",    # needle/verdict string (v2 free after transform build)
+        "v22": "v6",    # contains() bool (v6 free after socket close)
+        "v23": "v10",   # move-exception (v10 free after getFilesDir)
+        "v24": "v7",    # handler SB (v7 port dead after cmd[3..4])
+    }
+
+    def _renum(it):
+        if it[0] == "label":
+            return it
+        if it[0] == "insn":
+            out = [it[0], it[1]]
+            for x in it[2:]:
+                if isinstance(x, str):
+                    out.append(REN.get(x, x))
+                elif isinstance(x, list):
+                    out.append([REN.get(r, r) if isinstance(r, str) else r
+                               for r in x])
+                else:
+                    out.append(x)
+            return tuple(out)
+        if it[0].startswith("invoke"):
+            payload = list(it[1])
+            payload[4] = [REN.get(r, r) for r in payload[4]]
+            return (it[0], tuple(payload))
+        if it[0].startswith("if-"):
+            return (it[0], REN.get(it[1], it[1])) + tuple(it[2:])
+        return it
+
+    return [_renum(it) for it in S]
 
 
 def build_dex() -> bytes:
