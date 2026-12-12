@@ -167,6 +167,15 @@ def build_activity():
             ("insn", "const/4", "v1", 1),
             ("invoke-virtual", ("v0", "Landroid/widget/LinearLayout;",
                                 "setOrientation", "(I)V", ["v0", "v1"])),
+            # ScrollView: rapor ekrana sigmiyor - tum icerik kaydirilabilir
+            ("insn", "new-instance", "v9",
+             ("type", "Landroid/widget/ScrollView;")),
+            ("invoke-direct", ("v9", "Landroid/widget/ScrollView;",
+                               "<init>", "(Landroid/content/Context;)V",
+                               ["v9", "p0"])),
+            ("invoke-virtual", ("v9", "Landroid/widget/ScrollView;",
+                                "addView", "(Landroid/view/View;)V",
+                                ["v9", "v0"])),
             # title
             ("insn", "new-instance", "v2", ("type", "Landroid/widget/TextView;")),
             ("invoke-direct", ("v2", "Landroid/widget/TextView;", "<init>",
@@ -231,8 +240,9 @@ def build_activity():
             ("invoke-virtual", ("v0", "Landroid/widget/LinearLayout;",
                                 "addView", "(Landroid/view/View;)V",
                                 ["v0", "v8"])),
+            # setContentView(scroll) - root LinearLayout scroll'un icinde
             ("invoke-virtual", ("p0", ACT, "setContentView",
-                                "(Landroid/view/View;)V", ["p0", "v0"])),
+                                "(Landroid/view/View;)V", ["p0", "v9"])),
             ("invoke-virtual", ("p0", PKG_CLS, "runAll", "()V", ["p0"])),
             ("return-void",),
         ])

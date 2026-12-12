@@ -58,6 +58,8 @@ EXT_GOLDEN = {
     'Landroid/net/IpSecManager$SecurityParameterIndex;->getSpi()I',
     'Landroid/util/Log;->i(Ljava/lang/String; Ljava/lang/String;)I',
     'Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V',
+    'Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V',
+    'Landroid/widget/ScrollView;->addView(Landroid/view/View;)V',
     'Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V',
     'Landroid/widget/LinearLayout;->setOrientation(I)V',
     'Landroid/widget/TextView;-><init>(Landroid/content/Context;)V',
