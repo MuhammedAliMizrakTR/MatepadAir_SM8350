@@ -91,7 +91,7 @@ def _adapt(insns):
 PKG_CLS = "Lcom/matepadair/p1test/MainActivity;"
 # Guncel build'in PR numarasi - ekranda gorunur, screenshot'tan surum
 # dogrulamasi yapilir (her yeni PR'da artirin!)
-BUILD_TAG = "#16"
+BUILD_TAG = "#17"
 ACT = "Landroid/app/Activity;"
 SB = "Ljava/lang/StringBuilder;"
 F_SB = (PKG_CLS, "mSb", SB)
@@ -711,11 +711,17 @@ def _sa_test_insns():
                             ["v11", "v10"])),
         ("invoke-virtual", ("v11", FILE_OUTPUT_STREAM, "close", "()V",
                             ["v11"])),
-        # desired = DEADBEEF 10 11 12 .. 1F
-        ("insn", "const/16", "v15", 16),
+    ]
+    # desired = 16 byte: canary `--write FILE OFFSET HEX32` kontrati
+    # hex_to_bytes() tam 32 hex karakter ister (strlen==32); byte[16]
+    # doluyor - 20 elemanli liste AIOOBE (length=16; index=16) veriyordu
+    # (cihaz #16 logu). Boyutu listeden turet, eslesmeyi assert ile kilitle.
+    desired = [0xDE, 0xAD, 0xBE, 0xEF] + list(range(0x10, 0x1C))
+    assert len(desired) == 16, "HEX32 kontrati: desired tam 16 byte"
+    S += [
+        ("insn", "const/16", "v15", len(desired)),
         ("insn", "new-array", "v11", "v15", ("type", "[B")),
     ]
-    desired = [0xDE, 0xAD, 0xBE, 0xEF] + list(range(0x10, 0x20))
     for i, val in enumerate(desired):
         S += [
             ("insn", "const/16", "v12", val),
