@@ -89,6 +89,9 @@ def _adapt(insns):
     return out
 
 PKG_CLS = "Lcom/matepadair/p1test/MainActivity;"
+# Guncel build'in PR numarasi - ekranda gorunur, screenshot'tan surum
+# dogrulamasi yapilir (her yeni PR'da artirin!)
+BUILD_TAG = "#15"
 ACT = "Landroid/app/Activity;"
 SB = "Ljava/lang/StringBuilder;"
 F_SB = (PKG_CLS, "mSb", SB)
@@ -181,7 +184,7 @@ def build_activity():
             ("invoke-direct", ("v2", "Landroid/widget/TextView;", "<init>",
                                "(Landroid/content/Context;)V", ["v2", "p0"])),
             ("insn", "const-string", "v3",
-             ("str", "DirtyFrag Legacy - P1 Test (alpha 0.1)")),
+             ("str", "DirtyFrag Legacy - P1 Test (alpha 0.1 %s)" % BUILD_TAG)),
             ("invoke-virtual", ("v2", "Landroid/widget/TextView;", "setText",
                                 "(Ljava/lang/CharSequence;)V", ["v2", "v3"])),
             ("invoke-virtual", ("v0", "Landroid/widget/LinearLayout;",
@@ -252,7 +255,7 @@ def build_activity():
         name="runAll", params="()V", regs=16, ins_size=1, base=15,
         insns=[
             ("insn", "const-string", "v0",
-             ("str", "=== P1 TEST RAPORU (alpha 0.1) ===\n")),
+             ("str", "=== P1 TEST RAPORU (alpha 0.1 %s) ===\n" % BUILD_TAG)),
             ("invoke-virtual", ("p0", PKG_CLS, "show",
                                 "(Ljava/lang/String;)V", ["p0", "v0"])),
             # device line
