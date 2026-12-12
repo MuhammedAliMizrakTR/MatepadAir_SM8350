@@ -284,6 +284,30 @@ class MethodDef:
             op = OPCODE[m]
             units = []
 
+            # --- register bound validation --------------------------------
+            # DEX35c/22c/22t/11n/12x encode registers as 4-bit nibbles:
+            # values >15 are SILENTLY truncated (p0=v19 became v3 -> VerifyError
+            # on device). Fail the build instead.
+            for arg, kind in zip(args, kinds):
+                rs = arg if kind == "regs" else ([arg] if kind == "v" else [])
+                for r in rs:
+                    n = self._resolve_reg(r)
+                    if not 0 <= n < self.regs:
+                        raise ValueError(
+                            "%s: %s operand %s=v%d out of range (regs=%d)"
+                            % (self.name, m, r, n, self.regs))
+                    if fmt in ("11n", "12x", "22c", "22t",
+                               "35c") and n > 15:
+                        raise ValueError(
+                            "%s: %s operand %s=v%d but format %s uses "
+                            "4-bit nibbles (max v15); keep regs<=16"
+                            % (self.name, m, r, n, fmt))
+                    if fmt in ("11x", "21c", "21s", "21t", "22b", "23x",
+                               "31i") and n > 255:
+                        raise ValueError(
+                            "%s: %s operand %s=v%d exceeds byte field"
+                            % (self.name, m, r, n))
+
             def lab_delta(target, at):
                 if isinstance(target, tuple):   # ("lab", name)
                     target = target[1]
