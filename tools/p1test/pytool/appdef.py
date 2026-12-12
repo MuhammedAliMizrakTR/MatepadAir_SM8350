@@ -594,7 +594,9 @@ def _sa_test_insns():
     IPS = "Landroid/net/IpSecManager;"
     BLD = "Landroid/net/IpSecTransform$Builder;"
     ALG = "Landroid/net/IpSecAlgorithm;"
-    SPI = "Landroid/net/SecurityParameterIndex;"
+    # AOSP: SecurityParameterIndex is a NESTED class of IpSecManager
+    # (no SecurityParameterIndex.java) - wrong owner = NoSuchMethodError
+    SPI = "Landroid/net/IpSecManager$SecurityParameterIndex;"
     ENC = "Landroid/net/IpSecManager$UdpEncapsulationSocket;"
 
     def idx_reg(i, reg):
@@ -630,7 +632,7 @@ def _sa_test_insns():
         # SPI
         ("invoke-virtual", ("v1", IPS, "allocateSecurityParameterIndex",
                             "(Ljava/net/InetAddress;)"
-                            "Landroid/net/SecurityParameterIndex;",
+                            "Landroid/net/IpSecManager$SecurityParameterIndex;",
                             ["v1", "v2"])),
         ("insn", "move-result-object", "v4"),
         # 32-byte random key
@@ -671,7 +673,7 @@ def _sa_test_insns():
         ("insn", "move-result-object", "v8"),
         ("invoke-virtual", ("v8", BLD, "buildTransportModeTransform",
                             "(Ljava/net/InetAddress;"
-                            "Landroid/net/SecurityParameterIndex;)"
+                            "Landroid/net/IpSecManager$SecurityParameterIndex;)"
                             "Landroid/net/IpSecTransform;",
                             ["v8", "v2", "v4"])),
         ("insn", "move-result-object", "v8"),
