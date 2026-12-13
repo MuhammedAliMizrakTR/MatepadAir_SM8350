@@ -79,7 +79,14 @@ jobs:
         run: python3 tools/check_susfs_bundle.py --apk app/build/outputs/apk/debug/app-debug.apk
 
       - name: Verify embedded D2 companions
-        run: python3 tools/verify_d2_helper.py app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          set -o pipefail
+          python3 tools/verify_d2_helper.py app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee /tmp/v.log || {
+            RC=$?
+            EXCERPT="$(tail -n 15 /tmp/v.log | tr '\n' '|' | cut -c1-3000)"
+            echo "::error::D2VERIFY rc=$RC $EXCERPT"
+            exit $RC
+          }
 
       - name: Stage APK
         shell: bash
