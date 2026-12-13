@@ -63,8 +63,14 @@ jobs:
       # Secrets eklendikçe bu adımın yerine alınacak:
       #   - name: Decode signing keystore   (upstream ci.yml'deki adım)
       #   - name: Build APK (release)  → ./gradlew assembleRelease --no-daemon
-      - name: Build APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/gradle.log || {
+            RC=$?
+            echo "::error::GRADLE FAILED rc=$RC"
+            tail -n 60 /tmp/gradle.log | sed 's/^/::error::/'
+            exit $RC
+          }
 
       - name: Verify packaged SusFS bytes
         run: python3 tools/check_susfs_bundle.py --apk app/build/outputs/apk/debug/app-debug.apk
