@@ -67,8 +67,10 @@ jobs:
           set -o pipefail
           ./gradlew testDebugUnitTest --no-daemon 2>&1 | tee /tmp/gradle.log || {
             RC=$?
-            echo "::error::FAILED rc=$RC :: Run unit tests"
-            tail -n 80 /tmp/gradle.log | sed 's/^/::error::/'
+            EXCERPT="$(grep -A 25 'FAILURE:' /tmp/gradle.log | head -30 || true)"
+            if [ -z "$EXCERPT" ]; then EXCERPT="$(tail -n 12 /tmp/gradle.log)"; fi
+            EXCERPT="$(printf '%s' "$EXCERPT" | tr '\n' '|' | cut -c1-3000)"
+            echo "::error::GRADLE rc=$RC [unit tests] $EXCERPT"
             exit $RC
           }
 
@@ -79,8 +81,10 @@ jobs:
           set -o pipefail
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/gradle.log || {
             RC=$?
-            echo "::error::GRADLE FAILED rc=$RC"
-            tail -n 60 /tmp/gradle.log | sed 's/^/::error::/'
+            EXCERPT="$(grep -A 25 'FAILURE:' /tmp/gradle.log | head -30 || true)"
+            if [ -z "$EXCERPT" ]; then EXCERPT="$(tail -n 12 /tmp/gradle.log)"; fi
+            EXCERPT="$(printf '%s' "$EXCERPT" | tr '\n' '|' | cut -c1-3000)"
+            echo "::error::GRADLE rc=$RC [assembleDebug] $EXCERPT"
             exit $RC
           }
 

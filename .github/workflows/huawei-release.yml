@@ -1,8 +1,8 @@
 # Root-My-Huawei-Legacy — "1.0 Stable initial Release" yayıncısı
 # etiket (v1.0*) itilince APK derler ve release'e asset olarak yükler.
 # Release anahtarı (secrets KEYSTORE_*) yokken debug imzalı APK yayınlanır;
-# anahtar eklendiğinde assembleRelease'e geçmek için yalnızca bu dosyadaki
-# iki satır değişir (yorumlu "Build APK (release)" adımına bak).
+# anahtar eklendiğinde assembleRelease'e geçmek için yalnızca "Build APK"
+# adımını yukarıdaki yorumdaki iki satırla değiştirin.
 name: Huawei Release
 
 on:
@@ -62,14 +62,16 @@ jobs:
       # RELEASE ANAHTARI YOKKEN: debug imzalı APK yayınlanır.
       # Secrets eklendikçe bu adımın yerine alınacak:
       #   - name: Decode signing keystore   (upstream ci.yml'deki adım)
-      #   - name: Build APK (release)  → ./gradlew assembleRelease --no-daemon
+      #   - name: Build APK → ./gradlew assembleRelease --no-daemon
       - name: Build APK
         run: |
           set -o pipefail
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/gradle.log || {
             RC=$?
-            echo "::error::GRADLE FAILED rc=$RC"
-            tail -n 60 /tmp/gradle.log | sed 's/^/::error::/'
+            EXCERPT="$(grep -A 25 'FAILURE:' /tmp/gradle.log | head -30 || true)"
+            if [ -z "$EXCERPT" ]; then EXCERPT="$(tail -n 12 /tmp/gradle.log)"; fi
+            EXCERPT="$(printf '%s' "$EXCERPT" | tr '\n' '|' | cut -c1-3000)"
+            echo "::error::GRADLE rc=$RC [assembleDebug] $EXCERPT"
             exit $RC
           }
 
@@ -101,7 +103,7 @@ jobs:
           {
             echo "## Root-My-Huawei-Legacy ${VERSION_NAME} — Stable initial Release"
             echo
-            echo "**Huawei MatePad Air DBY2-W09** için tek tıkla ephemeral root."
+            echo "**Huawei MatePad Air (DBY2-W09)** için tek tıkla ephemeral root."
             echo "Yapımcı: **Mualiy (MuhammedAliTR)**."
             echo
             echo "### Bu sürümde"
@@ -111,7 +113,7 @@ jobs:
             echo "- İlk kilit açmadan önce root (açılış yardımcısı ile)"
             echo "- Açılışta root · Otomatik yazılımsal yeniden başlatma"
             echo "- KernelSU / KernelSU-Next / BakaSU / KowSU / SukiSU Nova"
-            echo "- SusFS entegrasyonu (hedef 2.3.0)"
+            echo "- SusFS entegrasyonu (v2.3.0 doğrulandı)"
             echo "- Yeni ikon: beyaz zemin + Huawei kırmızı + yeşil yaprak"
             echo
             echo "### Notlar"
