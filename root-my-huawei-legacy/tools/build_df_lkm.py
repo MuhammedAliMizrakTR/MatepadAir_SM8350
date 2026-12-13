@@ -32,7 +32,7 @@ PROVENANCE = KO_DIR / 'provenance.json'
 
 UPSTREAM_REPO = 'https://github.com/diabl0w/DFRoot'
 UPSTREAM_COMMIT = '7a6513a'
-STAGED = '/data/user_de/0/dev.experimental.azhlroot'
+STAGED = '/data/user_de/0/com.neo.root.huawei.legacy'
 
 FLAVORS = {
     'kernelsu': 'me.weishu.kernelsu',

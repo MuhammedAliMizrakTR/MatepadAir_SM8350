@@ -28,7 +28,7 @@ class BundleTests(unittest.TestCase):
         bridge = (folder / prepare_df_backends.OUTPUT).read_bytes()
         self.assertEqual(expected, bridge)
         self.assertNotIn(b'--package-name', bridge)
-        self.assertIn(b'/data/user_de/0/dev.experimental.azhlroot/ksud', bridge)
+        self.assertIn(b'/data/user_de/0/com.neo.root.huawei.legacy/ksud', bridge)
         shoff = struct.unpack_from('<Q', source, 40)[0]
         shsize, shnum = struct.unpack_from('<HH', source, 58)
         executable = 0

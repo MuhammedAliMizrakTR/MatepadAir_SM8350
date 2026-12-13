@@ -60,7 +60,7 @@ def verify_apk(apk, project, info):
                 raise ValueError(f'APK does not contain the validated bundle: {entry}')
     output = capture([android_tool('aapt2'), 'dump', 'badging', apk])
     match = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", output)
-    if not match or (match[1], match[3]) != ('dev.experimental.azhlroot', info['version']):
+    if not match or (match[1], match[3]) != ('com.neo.root.huawei.legacy', info['version']):
         raise ValueError('APK package/version does not match this release')
     verify_d2(apk, project)
     return int(match[2])

@@ -16,7 +16,7 @@ class D2SigningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             d = Path(directory)
             old, new, helper = d / 'old.apk', d / 'new.apk', d / 'helper.apk'
-            metadata = dict(api=1, package='dev.experimental.azhlroot.d2helper', version=1,
+            metadata = dict(api=1, package='com.neo.root.huawei.legacy.d2helper', version=1,
                             source='a' * 64, sha256='old', size=3)
             contents = {'classes.dex': b'controller bytecode', 'lib/arm64-v8a/guard.so': b'native',
                         'AndroidManifest.xml': b'manifest', 'assets/d2/helper.apk': b'old',

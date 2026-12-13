@@ -15,7 +15,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTROLLER = 'dev.experimental.azhlroot'
+CONTROLLER = 'com.neo.root.huawei.legacy'
 HELPER = CONTROLLER + '.d2helper'
 PERMISSION = CONTROLLER + '.permission.CONTROL_D2_HELPER'
 NAMESPACE = 'dev.experimental.rmgu.d2helper'
