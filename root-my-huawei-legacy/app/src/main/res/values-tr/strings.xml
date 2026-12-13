@@ -89,7 +89,7 @@
     <string name="staging_sweep_refused">Geçici dosyalar: %1$d uygulama dosyası silinmeye çalışıldı; shell bazılarını reddetti: %2$s</string>
     <string name="staging_sweep_skipped">Geçici dosyalar: temizlenmedi</string>
     <string name="staging_sweep_no_shell">Geçici dosyalar: shell yanıt vermedi; önceki çalıştırmaların dosyaları /data/local/tmp içinde kaldı</string>
-    <string name="staging_sweep_other_install">Geçici dosyalar: aynı adları kullanan diğer Root My Galaxy kurulumu için korundu: %1$s</string>
+    <string name="staging_sweep_other_install">Geçici dosyalar: aynı adları kullanan diğer Root-My-Huawei-Legacy kurulumu için korundu: %1$s</string>
     <string name="residue_role_daemon">KernelSU arka plan hizmeti</string>
     <string name="residue_role_helper">Root yardımcısı</string>
     <string name="residue_role_payload">Exploit payload’ı</string>
@@ -299,9 +299,9 @@
     <string name="action_copy_log">Günlüğü kopyala</string>
     <string name="log_copied">Kayıt panoya kopyalandı</string>
     <string name="about">Hakkında</string>
-    <string name="about_title">Root My Galaxy Ultra hakkında</string>
-    <string name="about_description">Bilgi Root My Galaxy Ultra</string>
-    <string name="about_body">Desteklenen Samsung Galaxy cihazlarını çekirdek açığı kullanarak tek tıkla root eden yükleyicidir.</string>
+    <string name="about_title">Root-My-Huawei-Legacy hakkında</string>
+    <string name="about_description">Bilgi Root-My-Huawei-Legacy</string>
+    <string name="about_body">Huawei MatePad Air (DBY2-W09) için bootloader kilidi açık olmadan tek tıkla geçici root.</string>
     <string name="install_title">Yükleme</string>
     <string name="install_keep_open">Yükleme tamamlanana kadar bu ekranı açık tutun</string>
     <string name="install_log_jump_to_end">En yeni</string>
@@ -436,7 +436,7 @@
     <string name="flavor_kernelsu_next_summary">Rifsxd tarafından geliştirilen KernelSU-Next.</string>
     <string name="flavor_resukisu_summary">BakaSU (SukiSU-Ultra çatalı).</string>
     <string name="flavor_kowsu_summary">KowSU (KOWX712 tarafından geliştirilen KernelSU çatalı).</string>
-    <string name="flavor_sukisu_summary">SukiSU Nova (Samsung kprobe).</string>
+    <string name="flavor_sukisu_summary">SukiSU Nova (kprobe).</string>
     <string name="repo_no_profile">Katalogdaki herhangi bir yük %1$s ile uyuşmuyor .</string>
     <string name="repo_no_profile_closest">En yakın: %1$s</string>
     <string name="repo_no_profile_other_kernel">%1$s, %2$s\'yu kapsar.</string>
@@ -457,7 +457,7 @@
     <string name="repo_response_too_large">Yanıt boyut sınırını aştı</string>
     <string name="repo_api_limited">GitHub istek sınırına ulaşıldı; birkaç dakika sonra tekrar deneyin</string>
     <string name="open_github">GitHub\'ı Aç</string>
-    <string name="github_card_title">Root My Galaxy Ultra\'yu keşfedin.</string>
+    <string name="github_card_title">Root-My-Huawei-Legacy\'yu keşfedin.</string>
     <string name="github_card_description">Kaynak kodu ve kullanım talimatlarını görüntüleyin.</string>
     <string name="action_continue">Yine de devam et</string>
     <string name="action_next">İleri</string>
@@ -639,7 +639,7 @@
     <string name="reboot_target_edl">EDL\'ye yeniden başlat</string>
     <string name="reboot_confirm_title">Android\'dan ayrılmak mı?</string>
     <string name="reboot_confirm_body">Telefon %1$s modunda yeniden başlayacak ve bu ekrana kendiliğinden dönmeyecek.\n\nOradan yeniden başlatmak için Güç ve Ses Kısma düğmelerini birlikte 7 saniye basılı tutun.</string>
-    <string name="recovery_shell_unavailable">KernelSU çalışıyor, ama bu uygulamada henüz bir root kabuk yok. KernelSU\'da Root My Galaxy Ultra süper kullanıcı erişimine izin verin veya Shizuku\'yu başlatın ve tekrar deneyin.</string>
+    <string name="recovery_shell_unavailable">KernelSU çalışıyor, ama bu uygulamada henüz bir root kabuk yok. KernelSU\'da Root-My-Huawei-Legacy süper kullanıcı erişimine izin verin veya Shizuku\'yu başlatın ve tekrar deneyin.</string>
     <string name="recovery_shizuku_needs_root">Shizuku çalışıyor, ama bu eylem root gerektiriyor. Shizuku kabuk root değil. Önce KernelSU\'yu yükle ya da yeniden yükle.</string>
     <string name="recovery_scheduled">Planlı. Android çalıştırma süresi birazdan yeniden başlayacak.</string>
     <string name="recovery_reboot_scheduled">Planlı. root olmadan telefon yeniden başlayacak.</string>
@@ -839,7 +839,7 @@
     <string name="d2_setup_failed">Kurulum tamamlanamadı. Telefonu yeniden başlatın, root erişimini etkinleştirip tekrar deneyin.</string>
     <string name="d2_remove_failed">Kaldırma tamamlanamadı. Telefonu yeniden başlatın, root erişimini etkinleştirip tekrar deneyin.</string>
     <string name="d2_toggle_failed">Değişiklik doğrulanamadı. Tekrar denemeden önce bu ayarları yeniden açın.</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">Root arka ucunuzu seçin</string>
     <string name="backend_choice_explanation">%1$s / %2$s için KernelSU arka ucunu seçin. Etkin arka ucu değiştirmeden önce telefonu tamamen yeniden başlatın. Değişiklik mevcut modülleri devre dışı bırakır; uyumlu modülleri seçilen yöneticide yeniden etkinleştirin.</string>
     <string name="backend_choice_explanation_azhl">Yüklemeden önce kablosuz hata ayıklama üzerinden Shizuku’yu başlatın. Etkin arka ucu değiştirmeden önce telefonu tamamen yeniden başlatın. Değişiklik mevcut modülleri devre dışı bırakır; uyumlu modülleri seçilen yöneticide yeniden etkinleştirin.</string>

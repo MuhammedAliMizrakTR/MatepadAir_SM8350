@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Ultra</string>
+    <string name="app_name">Root-My-Huawei-Legacy</string>
     <string name="nav_overview">首頁</string>
     <string name="nav_history">執行紀錄</string>
     <string name="nav_logs">日誌</string>
@@ -298,8 +298,8 @@
     <string name="action_copy_log">複製日誌</string>
     <string name="log_copied">記錄複製到剪貼簿</string>
     <string name="about">關於</string>
-    <string name="about_title">關於Root My Galaxy Ultra</string>
-    <string name="about_description">資訊 Root My Galaxy Ultra</string>
+    <string name="about_title">關於Root-My-Huawei-Legacy</string>
+    <string name="about_description">資訊 Root-My-Huawei-Legacy</string>
     <string name="about_body">一鍵安裝器，利用核心漏洞對受支援的三星 Galaxy 裝置進行 root。</string>
     <string name="install_title">安裝</string>
     <string name="install_keep_open">安裝完成前請保持此畫面開啟</string>
@@ -455,7 +455,7 @@
     <string name="repo_response_too_large">回應超過大小限制</string>
     <string name="repo_api_limited">已達到 GitHub 請求速率上限；請幾分鐘後重試</string>
     <string name="open_github">開啟 GitHub</string>
-    <string name="github_card_title">探索Root My Galaxy Ultra</string>
+    <string name="github_card_title">探索Root-My-Huawei-Legacy</string>
     <string name="github_card_description">檢視原始碼與使用說明。</string>
     <string name="action_continue">忽略並繼續</string>
     <string name="action_next">下一步</string>
@@ -637,7 +637,7 @@
     <string name="reboot_target_edl">重新啟動到EDL</string>
     <string name="reboot_confirm_title">離開Android嗎?</string>
     <string name="reboot_confirm_body">手機將重新啟動至 %1$s，不會自動返回此畫面。\n\n在該模式下，同時按住電源鍵和音量降低鍵 7 秒即可重新啟動。</string>
-    <string name="recovery_shell_unavailable">KernelSU正在執行,但這個應用程式還沒有root shell. 在KernelSU中授予Root My Galaxy Ultra超級使用者訪問許可權或啟動Shizuku,然後再次嘗試.</string>
+    <string name="recovery_shell_unavailable">KernelSU正在執行,但這個應用程式還沒有root shell. 在KernelSU中授予Root-My-Huawei-Legacy超級使用者訪問許可權或啟動Shizuku,然後再次嘗試.</string>
     <string name="recovery_shizuku_needs_root">Shizuku 正在執行，但此操作需要 root 許可權。Shizuku shell 沒有 root 許可權。請先載入 KernelSU，或重新執行安裝。</string>
     <string name="recovery_scheduled">已安排。Android 執行環境即將重啟。</string>
     <string name="recovery_reboot_scheduled">已安排。手機將重啟，重啟後不再具有 root 許可權。</string>
@@ -834,7 +834,7 @@
     <string name="d2_setup_failed">無法完成設定。請重新啟動手機、啟用 root 後重試。</string>
     <string name="d2_remove_failed">無法完成移除。請重新啟動手機、啟用 root 後重試。</string>
     <string name="d2_toggle_failed">無法確認變更。再次嘗試前，請重新開啟這些設定。</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">選擇 root 後端</string>
     <string name="backend_choice_explanation">為 %1$s / %2$s 選擇 KernelSU 後端。切換正在執行的後端前，請先完整重新啟動手機。切換時會停用現有模組；請在所選管理員中重新啟用相容模組。</string>
     <string name="backend_choice_explanation_azhl">安裝前，請透過無線偵錯啟動 Shizuku。切換正在執行的後端前，請先完整重新啟動手機。切換時會停用現有模組；請在所選管理員中重新啟用相容模組。</string>

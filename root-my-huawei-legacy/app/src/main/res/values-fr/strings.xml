@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Ultra</string>
+    <string name="app_name">Root-My-Huawei-Legacy</string>
     <string name="nav_overview">Accueil</string>
     <string name="nav_history">Historique</string>
     <string name="nav_logs">Journaux</string>
@@ -300,8 +300,8 @@
     <string name="action_copy_log">Copier le journal</string>
     <string name="log_copied">Journal copié dans le presse-papiers</string>
     <string name="about">À propos</string>
-    <string name="about_title">Pour Root My Galaxy Ultra</string>
-    <string name="about_description">Pour les informations Root My Galaxy Ultra</string>
+    <string name="about_title">Pour Root-My-Huawei-Legacy</string>
+    <string name="about_description">Pour les informations Root-My-Huawei-Legacy</string>
     <string name="about_body">Installeur en un clic qui exploite une faille du noyau pour rooter les appareils Samsung Galaxy pris en charge.</string>
     <string name="install_title">Installation</string>
     <string name="install_keep_open">Gardez cet écran ouvert jusqu\'à la fin de l\'installation</string>
@@ -459,7 +459,7 @@
     <string name="repo_response_too_large">La réponse a dépassé sa limite de taille</string>
     <string name="repo_api_limited">La limite de requêtes GitHub est atteinte ; réessayez dans quelques minutes</string>
     <string name="open_github">Ouvrir GitHub</string>
-    <string name="github_card_title">Explorez Root My Galaxy Ultra</string>
+    <string name="github_card_title">Explorez Root-My-Huawei-Legacy</string>
     <string name="github_card_description">Voir le code source et les instructions d\'utilisation.</string>
     <string name="action_continue">Continuer quand même</string>
     <string name="action_next">Suivant</string>
@@ -641,7 +641,7 @@
     <string name="reboot_target_edl">Redémarrer à EDL</string>
     <string name="reboot_confirm_title">Vous quittez Android ?</string>
     <string name="reboot_confirm_body">Le téléphone redémarrera en %1$s et ne reviendra pas automatiquement à cet écran.\n\nPour le redémarrer depuis ce mode, maintenez simultanément Marche/Arrêt et Volume bas pendant 7 secondes.</string>
-    <string name="recovery_shell_unavailable">KernelSU est en cours d\'exécution, mais cette application n\'a pas encore de root shell. Accordez à Root My Galaxy Ultra l\'accès au superutilisateur dans KernelSU ou démarrez Shizuku, puis réessayez.</string>
+    <string name="recovery_shell_unavailable">KernelSU est en cours d\'exécution, mais cette application n\'a pas encore de root shell. Accordez à Root-My-Huawei-Legacy l\'accès au superutilisateur dans KernelSU ou démarrez Shizuku, puis réessayez.</string>
     <string name="recovery_shizuku_needs_root">Shizuku est en cours d\'exécution, mais cette action nécessite root. Une Shizuku shell n\'est pas root. Chargez KernelSU d\'abord, ou réessayez l\'installation.</string>
     <string name="recovery_scheduled">Il est prévu. Le temps d\'exécution de Android sera relancé sous peu.</string>
     <string name="recovery_reboot_scheduled">Il est prévu. Le téléphone redémarre sans root.</string>
@@ -844,7 +844,7 @@
     <string name="d2_setup_failed">La configuration n’a pas pu se terminer. Redémarrez le téléphone, activez le root et réessayez.</string>
     <string name="d2_remove_failed">La suppression n’a pas pu se terminer. Redémarrez le téléphone, activez le root et réessayez.</string>
     <string name="d2_toggle_failed">Impossible de confirmer la modification. Rouvrez ces paramètres avant de réessayer.</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">Choisissez votre backend root</string>
     <string name="backend_choice_explanation">Choisissez la variante de KernelSU pour %1$s avec le micrologiciel %2$s. Redémarrez complètement le téléphone avant de remplacer une variante active. Le changement désactive les modules existants ; réactivez les modules compatibles dans le gestionnaire choisi.</string>
     <string name="backend_choice_explanation_azhl">Démarrez Shizuku via le débogage sans fil avant l’installation. Redémarrez complètement le téléphone avant de remplacer une variante active. Le changement désactive les modules existants ; réactivez les modules compatibles dans le gestionnaire choisi.</string>

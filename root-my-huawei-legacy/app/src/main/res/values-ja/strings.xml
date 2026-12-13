@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Ultra</string>
+    <string name="app_name">Root-My-Huawei-Legacy</string>
     <string name="nav_overview">ホーム</string>
     <string name="nav_history">実行履歴</string>
     <string name="nav_logs">ログ</string>
@@ -298,8 +298,8 @@
     <string name="action_copy_log">ログをコピー</string>
     <string name="log_copied">ログをクリップボードにコピー</string>
     <string name="about">アプリ情報</string>
-    <string name="about_title">Root My Galaxy Ultraについて</string>
-    <string name="about_description">インフォ Root My Galaxy Ultra</string>
+    <string name="about_title">Root-My-Huawei-Legacyについて</string>
+    <string name="about_description">インフォ Root-My-Huawei-Legacy</string>
     <string name="about_body">対応Samsung Galaxy端末をカーネル脆弱性を利用してワンクリックでroot化するインストーラーです。</string>
     <string name="install_title">インストール</string>
     <string name="install_keep_open">完了するまでこの画面を開いたままにしてください</string>
@@ -455,7 +455,7 @@
     <string name="repo_response_too_large">応答がサイズ上限を超えました</string>
     <string name="repo_api_limited">GitHubのレート制限に達しました。数分後にもう一度お試しください</string>
     <string name="open_github">GitHubを開く</string>
-    <string name="github_card_title">Root My Galaxy Ultra を探索する</string>
+    <string name="github_card_title">Root-My-Huawei-Legacy を探索する</string>
     <string name="github_card_description">ソースコードと使用方法を確認します。</string>
     <string name="action_continue">無視して続行</string>
     <string name="action_next">次へ</string>
@@ -637,7 +637,7 @@
     <string name="reboot_target_edl">EDL に再起動する</string>
     <string name="reboot_confirm_title">Androidを去るのか?</string>
     <string name="reboot_confirm_body">端末は%1$sで再起動し、この画面には自動では戻りません。\n\nその状態から再起動するには、電源ボタンと音量小ボタンを同時に7秒間長押ししてください。</string>
-    <string name="recovery_shell_unavailable">KernelSUは実行されていますが,このアプリにはまだ root シェルはありません. KernelSU で Root My Galaxy Ultra スーパーユーザー アクセスを与えるか,Shizuku を起動して,もう一度試してください.</string>
+    <string name="recovery_shell_unavailable">KernelSUは実行されていますが,このアプリにはまだ root シェルはありません. KernelSU で Root-My-Huawei-Legacy スーパーユーザー アクセスを与えるか,Shizuku を起動して,もう一度試してください.</string>
     <string name="recovery_shizuku_needs_root">Shizukuが実行されていますが,この操作には rootが必要です. Shizuku シェルは rootではありません KernelSUを起動するか インストールを再開します</string>
     <string name="recovery_scheduled">予定通りだ Androidの実行時間はすぐに再起動します.</string>
     <string name="recovery_reboot_scheduled">予定通りだ rootなしで電話は再起動します.</string>
@@ -834,7 +834,7 @@
     <string name="d2_setup_failed">設定を完了できませんでした。端末を再起動し、rootを有効にしてから再試行してください。</string>
     <string name="d2_remove_failed">削除を完了できませんでした。端末を再起動し、rootを有効にしてから再試行してください。</string>
     <string name="d2_toggle_failed">変更を確認できませんでした。再試行する前に、この設定を開き直してください。</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">rootバックエンドを選択</string>
     <string name="backend_choice_explanation">%1$s / %2$s で使用する KernelSU バックエンドを選択してください。動作中のバックエンドを切り替える前に、端末を完全に再起動してください。切り替えると既存のモジュールは無効になります。互換性のあるモジュールを選択したマネージャーで再度有効にしてください。</string>
     <string name="backend_choice_explanation_azhl">インストール前に、ワイヤレスデバッグで Shizuku を起動してください。動作中のバックエンドを切り替える前に、端末を完全に再起動してください。切り替えると既存のモジュールは無効になります。互換性のあるモジュールを選択したマネージャーで再度有効にしてください。</string>

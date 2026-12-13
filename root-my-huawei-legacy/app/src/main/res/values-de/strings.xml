@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Ultra</string>
+    <string name="app_name">Root-My-Huawei-Legacy</string>
     <string name="nav_overview">Startseite</string>
     <string name="nav_history">Verlauf</string>
     <string name="nav_logs">Protokolle</string>
@@ -299,8 +299,8 @@
     <string name="action_copy_log">Log kopieren</string>
     <string name="log_copied">Protokoll auf die Zwischenablage kopiert</string>
     <string name="about">Über</string>
-    <string name="about_title">Über Root My Galaxy Ultra</string>
-    <string name="about_description">Info Root My Galaxy Ultra</string>
+    <string name="about_title">Über Root-My-Huawei-Legacy</string>
+    <string name="about_description">Info Root-My-Huawei-Legacy</string>
     <string name="about_body">Ein-Klick-Installer, der einen Kernel-Exploit verwendet, um unterstützte Samsung Galaxy-Geräte zu rooten.</string>
     <string name="install_title">Installieren</string>
     <string name="install_keep_open">Diesen Bildschirm geöffnet lassen, bis die Installation abgeschlossen ist</string>
@@ -457,7 +457,7 @@
     <string name="repo_response_too_large">Die Antwort hat das Größenlimit überschritten</string>
     <string name="repo_api_limited">GitHubs Ratenlimit wurde erreicht; versuche es in ein paar Minuten erneut</string>
     <string name="open_github">GitHub öffnen</string>
-    <string name="github_card_title">Root My Galaxy Ultra erkunden</string>
+    <string name="github_card_title">Root-My-Huawei-Legacy erkunden</string>
     <string name="github_card_description">Quellcode und Nutzungshinweise ansehen.</string>
     <string name="action_continue">Trotzdem fortfahren</string>
     <string name="action_next">Weiter</string>
@@ -639,7 +639,7 @@
     <string name="reboot_target_edl">Neustart auf EDL</string>
     <string name="reboot_confirm_title">Android verlassen?</string>
     <string name="reboot_confirm_body">Das Telefon startet in %1$s neu und kehrt nicht von selbst zu diesem Bildschirm zurück.\n\nHalte dort Ein/Aus und Leiser gleichzeitig 7 Sekunden lang gedrückt, um es neu zu starten.</string>
-    <string name="recovery_shell_unavailable">KernelSU läuft, aber diese App hat noch keinen root Shell. Geben Sie Root My Galaxy Ultra Superbenutzerzugriff in KernelSU oder starten Sie Shizuku und versuchen Sie es erneut.</string>
+    <string name="recovery_shell_unavailable">KernelSU läuft, aber diese App hat noch keinen root Shell. Geben Sie Root-My-Huawei-Legacy Superbenutzerzugriff in KernelSU oder starten Sie Shizuku und versuchen Sie es erneut.</string>
     <string name="recovery_shizuku_needs_root">Shizuku läuft, aber diese Aktion erfordert root. Ein Shizuku Shell ist nicht root. Laden Sie KernelSU zuerst, oder starten Sie die Installation erneut.</string>
     <string name="recovery_scheduled">Das ist geplant. Die Android-Laufzeit wird in Kürze neu gestartet.</string>
     <string name="recovery_reboot_scheduled">Das ist geplant. Das Telefon startet ohne root neu.</string>
@@ -839,7 +839,7 @@
     <string name="d2_setup_failed">Die Einrichtung konnte nicht abgeschlossen werden. Starte das Telefon neu, aktiviere Root und versuche es erneut.</string>
     <string name="d2_remove_failed">Das Entfernen konnte nicht abgeschlossen werden. Starte das Telefon neu, aktiviere Root und versuche es erneut.</string>
     <string name="d2_toggle_failed">Die Änderung konnte nicht bestätigt werden. Öffne diese Einstellungen erneut, bevor du es noch einmal versuchst.</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">Root-Backend auswählen</string>
     <string name="backend_choice_explanation">Wählen Sie das KernelSU-Backend für %1$s mit Firmware %2$s. Starten Sie das Telefon vor dem Wechsel eines aktiven Backends vollständig neu. Beim Wechsel werden vorhandene Module deaktiviert; aktivieren Sie kompatible Module im gewählten Manager erneut.</string>
     <string name="backend_choice_explanation_azhl">Starten Sie Shizuku vor der Installation über drahtloses Debugging. Starten Sie das Telefon vor dem Wechsel eines aktiven Backends vollständig neu. Beim Wechsel werden vorhandene Module deaktiviert; aktivieren Sie kompatible Module im gewählten Manager erneut.</string>

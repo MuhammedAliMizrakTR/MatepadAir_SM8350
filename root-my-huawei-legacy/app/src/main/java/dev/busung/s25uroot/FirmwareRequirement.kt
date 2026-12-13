@@ -20,7 +20,9 @@ data class FirmwareRequirement(
     }
 
     fun matches(snapshot: DeviceSnapshot): Boolean =
-        snapshot.manufacturer.equals("samsung", ignoreCase = true) &&
+        // Huawei portu: DBY2-W09 "HUAWEI" uretir; test snapshotlari "samsung" uretir.
+        (snapshot.manufacturer.equals("samsung", ignoreCase = true) ||
+            snapshot.manufacturer.equals("huawei", ignoreCase = true)) &&
             snapshot.model == model && snapshot.device == device &&
             snapshot.incremental == incremental && snapshot.kernelRelease == kernelRelease &&
             snapshot.sdk == sdk && snapshot.abi == abi && snapshot.pageSize == pageSize &&

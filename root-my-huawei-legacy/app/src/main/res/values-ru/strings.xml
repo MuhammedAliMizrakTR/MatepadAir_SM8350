@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Ultra</string>
+    <string name="app_name">Root-My-Huawei-Legacy</string>
     <string name="nav_overview">Главная</string>
     <string name="nav_history">История</string>
     <string name="nav_logs">Журналы</string>
@@ -301,8 +301,8 @@
     <string name="action_copy_log">Скопировать журнал</string>
     <string name="log_copied">Журнал скопирован в буфер обмена</string>
     <string name="about">О приложении</string>
-    <string name="about_title">О Root My Galaxy Ultra</string>
-    <string name="about_description">Сведения о Root My Galaxy Ultra</string>
+    <string name="about_title">О Root-My-Huawei-Legacy</string>
+    <string name="about_description">Сведения о Root-My-Huawei-Legacy</string>
     <string name="about_body">Получение root-доступа на поддерживаемых телефонах Samsung Galaxy с помощью эксплойта ядра.</string>
     <string name="install_title">Установка</string>
     <string name="install_keep_open">Не закрывайте этот экран до завершения установки.</string>
@@ -461,7 +461,7 @@
     <string name="repo_response_too_large">Ответ превысил допустимый размер</string>
     <string name="repo_api_limited">Достигнут лимит запросов GitHub; повторите попытку через несколько минут</string>
     <string name="open_github">Открыть GitHub</string>
-    <string name="github_card_title">Проект Root My Galaxy Ultra</string>
+    <string name="github_card_title">Проект Root-My-Huawei-Legacy</string>
     <string name="github_card_description">Исходный код и инструкции по использованию.</string>
     <string name="action_continue">Всё равно продолжить</string>
     <string name="action_next">Далее</string>
@@ -643,7 +643,7 @@
     <string name="reboot_target_edl">В режим EDL</string>
     <string name="reboot_confirm_title">Выйти из Android?</string>
     <string name="reboot_confirm_body">Телефон перезагрузится в режим %1$s и сам не вернётся на этот экран.\n\nЧтобы перезагрузить его из этого режима, одновременно удерживайте кнопку питания и кнопку уменьшения громкости в течение 7 секунд.</string>
-    <string name="recovery_shell_unavailable">KernelSU работает, но у приложения ещё нет оболочки с root-доступом. Предоставьте Root My Galaxy Ultra права суперпользователя в KernelSU или запустите Shizuku, затем повторите попытку.</string>
+    <string name="recovery_shell_unavailable">KernelSU работает, но у приложения ещё нет оболочки с root-доступом. Предоставьте Root-My-Huawei-Legacy права суперпользователя в KernelSU или запустите Shizuku, затем повторите попытку.</string>
     <string name="recovery_shizuku_needs_root">Shizuku запущен, но для этого действия нужен root-доступ. Оболочка Shizuku не предоставляет root. Сначала загрузите KernelSU или выполните установку заново.</string>
     <string name="recovery_scheduled">Запланировано. Среда выполнения Android скоро перезапустится.</string>
     <string name="recovery_reboot_scheduled">Запланировано. Телефон перезагрузится без root-доступа.</string>
@@ -849,7 +849,7 @@
     <string name="d2_setup_failed">Не удалось завершить настройку. Перезагрузите телефон, получите root-доступ и повторите попытку.</string>
     <string name="d2_remove_failed">Не удалось завершить удаление. Перезагрузите телефон, получите root-доступ и повторите попытку.</string>
     <string name="d2_toggle_failed">Не удалось подтвердить изменение. Откройте этот раздел настроек заново перед следующей попыткой.</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">Выберите вариант KernelSU</string>
     <string name="backend_choice_explanation">Выберите вариант KernelSU для %1$s с прошивкой %2$s. Перед сменой работающего варианта полностью перезагрузите телефон. При смене существующие модули отключаются; включите совместимые модули заново в выбранном менеджере.</string>
     <string name="backend_choice_explanation_azhl">Перед установкой запустите Shizuku через беспроводную отладку. Перед сменой работающего варианта KernelSU полностью перезагрузите телефон. При смене существующие модули отключаются; включите совместимые модули заново в выбранном менеджере.</string>

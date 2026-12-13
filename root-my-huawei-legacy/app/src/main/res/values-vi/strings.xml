@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Ultra</string>
+    <string name="app_name">Root-My-Huawei-Legacy</string>
     <string name="nav_overview">Trang chủ</string>
     <string name="nav_history">Lịch sử</string>
     <string name="nav_logs">Nhật ký</string>
@@ -298,8 +298,8 @@
     <string name="action_copy_log">Sao chép nhật ký</string>
     <string name="log_copied">Log sao chép vào clipboard</string>
     <string name="about">Giới thiệu</string>
-    <string name="about_title">Về Root My Galaxy Ultra</string>
-    <string name="about_description">Thông tin Root My Galaxy Ultra</string>
+    <string name="about_title">Về Root-My-Huawei-Legacy</string>
+    <string name="about_description">Thông tin Root-My-Huawei-Legacy</string>
     <string name="about_body">Trình cài đặt một chạm sử dụng lỗ hổng kernel để root các thiết bị Samsung Galaxy được hỗ trợ.</string>
     <string name="install_title">Cài đặt</string>
     <string name="install_keep_open">Giữ màn hình này mở cho đến khi cài đặt hoàn tất</string>
@@ -455,7 +455,7 @@
     <string name="repo_response_too_large">Phản hồi vượt quá giới hạn kích thước</string>
     <string name="repo_api_limited">Đã đạt giới hạn yêu cầu của GitHub; hãy thử lại sau vài phút</string>
     <string name="open_github">Mở GitHub</string>
-    <string name="github_card_title">Khám phá Root My Galaxy Ultra</string>
+    <string name="github_card_title">Khám phá Root-My-Huawei-Legacy</string>
     <string name="github_card_description">Xem mã nguồn và hướng dẫn sử dụng.</string>
     <string name="action_continue">Vẫn tiếp tục</string>
     <string name="action_next">Tiếp theo</string>
@@ -637,7 +637,7 @@
     <string name="reboot_target_edl">Khởi động lại đến EDL</string>
     <string name="reboot_confirm_title">Rời khỏi Android?</string>
     <string name="reboot_confirm_body">Điện thoại sẽ khởi động lại vào %1$s và không tự quay lại màn hình này.\n\nĐể khởi động lại từ chế độ đó, nhấn giữ đồng thời nút Nguồn và Giảm âm lượng trong 7 giây.</string>
-    <string name="recovery_shell_unavailable">KernelSU đang chạy, nhưng ứng dụng này chưa có root shell. Cho phép truy cập siêu người dùng Root My Galaxy Ultra trong KernelSU hoặc khởi động Shizuku, sau đó thử lại.</string>
+    <string name="recovery_shell_unavailable">KernelSU đang chạy, nhưng ứng dụng này chưa có root shell. Cho phép truy cập siêu người dùng Root-My-Huawei-Legacy trong KernelSU hoặc khởi động Shizuku, sau đó thử lại.</string>
     <string name="recovery_shizuku_needs_root">Shizuku đang chạy, nhưng hành động này đòi hỏi root. Một Shizuku shell không phải là root. Nạp KernelSU trước, hoặc chạy cài đặt lại.</string>
     <string name="recovery_scheduled">Đặt lịch. Thời gian chạy Android sẽ khởi động lại trong một thời gian ngắn.</string>
     <string name="recovery_reboot_scheduled">Đặt lịch. Điện thoại sẽ khởi động lại nếu không có root.</string>
@@ -834,7 +834,7 @@
     <string name="d2_setup_failed">Không thể hoàn tất thiết lập. Khởi động lại điện thoại, bật root và thử lại.</string>
     <string name="d2_remove_failed">Không thể hoàn tất việc gỡ. Khởi động lại điện thoại, bật root và thử lại.</string>
     <string name="d2_toggle_failed">Chưa thể xác nhận thay đổi. Mở lại phần cài đặt này trước khi thử lại.</string>
-    <string name="azhl_app_name">Root My Galaxy Ultra</string>
+    <string name="azhl_app_name">Root-My-Huawei-Legacy</string>
     <string name="backend_choice_title">Chọn backend root</string>
     <string name="backend_choice_explanation">Chọn bản KernelSU cho %1$s / %2$s. Khởi động lại hoàn toàn điện thoại trước khi thay đổi bản KernelSU đang hoạt động. Việc chuyển đổi sẽ vô hiệu hóa các mô-đun hiện có; hãy bật lại các mô-đun tương thích trong ứng dụng quản lý đã chọn.</string>
     <string name="backend_choice_explanation_azhl">Khởi động Shizuku qua tính năng gỡ lỗi không dây trước khi cài đặt. Khởi động lại hoàn toàn điện thoại trước khi thay đổi bản KernelSU đang hoạt động. Việc chuyển đổi sẽ vô hiệu hóa các mô-đun hiện có; hãy bật lại các mô-đun tương thích trong ứng dụng quản lý đã chọn.</string>
