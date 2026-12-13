@@ -4834,7 +4834,8 @@ private fun SettingsPage(
                     title = stringResource(R.string.settings_restart_after_root),
                     description = stringResource(R.string.settings_restart_after_root_summary),
                     checked = restartAfterRoot,
-                    position = SettingsCardPosition.Middle,
+                    // Gecikme karti kaldirilinca grubu bu kart kapatir (Bottom).
+                    position = SettingsCardPosition.Bottom,
                     enabled = loadKernelSu,
                     onCheckedChange = { enabled ->
                         clickHaptic(view)

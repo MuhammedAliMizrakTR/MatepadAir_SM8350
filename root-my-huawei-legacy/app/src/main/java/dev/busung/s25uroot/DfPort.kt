@@ -6,6 +6,9 @@ internal object DfPort {
     private val modelPattern = Regex("SM-S948[A-Z0-9]{1,2}(?:/DS)?", RegexOption.IGNORE_CASE)
     private val carrierModels = setOf("SC-53G", "SCG37")
     private val kernelPattern = Regex("6\\.12\\.\\d+-android16-\\d+(?:-\\S+)?")
+    // Huawei MatePad Air DBY2-W09: 5.4.86-qgki gki-ailesi disi, Huawei kerneli.
+    private val huaweiModel = "DBY2-W09"
+    private val huaweiKernelPattern = Regex("5\\.4\\.\\d+-qgki(?:-\\S+)?")
 
     /** Recorded identities keep their existing catalog IDs; other builds get runtime profiles. */
     val firmwares = mapOf(
@@ -52,15 +55,23 @@ internal object DfPort {
     private fun supportsIdentity(
         model: String, device: String, incremental: String, kernelRelease: String,
         sdk: Int, abi: String, pageSize: Long,
-    ): Boolean = isFamilyModel(model) && device == "m3q" && incremental.isNotBlank() &&
-        sdk >= 36 && abi == "arm64-v8a" && pageSize == 4096L && kernelPattern.matches(kernelRelease)
+    ): Boolean = (isFamilyModel(model) && device == "m3q" && incremental.isNotBlank() &&
+        sdk >= 36 && abi == "arm64-v8a" && pageSize == 4096L && kernelPattern.matches(kernelRelease)) ||
+        // Huawei portu: DBY2-W09 / 5.4.86-qgki / API 28-37 / arm64 / 4K
+        (model.equals(huaweiModel, ignoreCase = true) && incremental.isNotBlank() &&
+            sdk in 28..37 && abi == "arm64-v8a" && pageSize == 4096L &&
+            huaweiKernelPattern.matches(kernelRelease))
 
     fun supports(firmware: FirmwareRequirement): Boolean = firmware != AzhlPort.identity &&
         supportsIdentity(firmware.model, firmware.device, firmware.incremental, firmware.kernelRelease,
             firmware.sdk, firmware.abi, firmware.pageSize)
 
     fun matches(snapshot: DeviceSnapshot): Boolean =
-        snapshot.manufacturer.equals("samsung", ignoreCase = true) && snapshot.machine == "aarch64" &&
+        // Test/yardimci snapshot'lari "samsung" uretir; gercek Huawei cihazi "huawei"
+        // bildirir - ikisi de kabul, diger ureticiler reddedilir.
+        (snapshot.manufacturer.equals("samsung", ignoreCase = true) ||
+            snapshot.manufacturer.equals("huawei", ignoreCase = true)) &&
+            snapshot.machine == "aarch64" &&
             !AzhlPort.identity.matches(snapshot) &&
             supportsIdentity(snapshot.model, snapshot.device, snapshot.incremental, snapshot.kernelRelease,
                 snapshot.sdk, snapshot.abi, snapshot.pageSize)
@@ -72,6 +83,7 @@ internal object DfPort {
 
     fun identityRefusal(snapshot: DeviceSnapshot): String? =
         if (matches(snapshot)) null else
-            "DirtyFrag requires a Samsung Galaxy S26 Ultra (m3q), ARM64 with 4 KB pages, " +
-                "Android API 36 or newer, a non-empty firmware ID and an android16 / Linux 6.12 GKI kernel."
+            "DirtyFrag requires a Samsung Galaxy S26 Ultra (m3q) or Huawei MatePad Air DBY2-W09, " +
+                "ARM64 with 4 KB pages and a supported kernel (android16 / Linux 6.12 GKI or " +
+                "5.4.86-qgki), a non-empty firmware ID and a supported Android API."
 }
