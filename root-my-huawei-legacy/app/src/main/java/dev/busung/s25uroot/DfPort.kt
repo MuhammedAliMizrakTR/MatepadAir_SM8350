@@ -50,7 +50,8 @@ internal object DfPort {
 
     /** Recognizes the family even when a generic profile omits its firmware requirement. */
     fun isTargetDevice(snapshot: DeviceSnapshot): Boolean =
-        isFamilyModel(snapshot.model) || snapshot.device == "m3q"
+        isFamilyModel(snapshot.model) || snapshot.device == "m3q" ||
+            snapshot.model.equals(huaweiModel, ignoreCase = true)
 
     private fun supportsIdentity(
         model: String, device: String, incremental: String, kernelRelease: String,
