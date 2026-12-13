@@ -32,7 +32,7 @@ Durum: ☐ bekliyor · ☑ tamam · ⚠ kısmi
 ## Eklenecekler
 | # | İstek | Durum |
 |---|---|---|
-| 14 | **Yük yönetimi**: Huawei KO payload + dfroot payload, **uygulama içi (offline)** | ☑ iskelet: `df/catalog.json` += 5 `df-dby2w09-*` girdisi (buildState pending-p2) + `ko/README-DBY2.md` (dfroot.ko dahil); gerçek .ko = P2 |
+| 14 | **Yük yönetimi**: Huawei KO payload + dfroot payload, **uygulama içi (offline)** | ☑ iskelet TAM: `DfPort.firmwares` += `dby2w09` + `df/catalog.json` 5 satır (15/15 invariant ✓, flavor ksud url/sha/version birebir) + `ko/README-DBY2.md` (dfroot dahil); gerçek .ko = P2 |
 | 15 | Her KSU çeşidi için `df-DBY2W09-<flavor>.ko` | ☑ adlar + katalog bağlandı (5/5); içerik P2 bekliyor (exp.c seçici TODO) |
 | 16 | **SusFS 2.3.0 desteği** | ☑ **v2.3.0** modül string'lerinde doğrulandı (`susfs supercall … version v2.3.0`, `v2.3.0-gki`); bundle+loader+status+priority .so + GPL kaynak arşivi `backends/susfs/` yerinde; canlı API doğrulaması cihazda (P3) |
 
@@ -43,10 +43,16 @@ yol verisi korunuyor, kucultulup alta kaydırildi) — ikisi de gorunur,
 hicbiri digerini engellemez. `ic_launcher_foreground.xml` (adaptive) +
 `mipmap-anydpi/ic_launcher.xml` (legacy <26) + `values/colors.xml`.
 
+## Huawei runtime kimliği (DfPort) — bu turda eklendi
+☑ `DfPort`: `dby2w09` firmware kaydı · DBY2-W09 model deseni · `5.4.x-qgki`
+kernel deseni · API 28–37 · manufacturer {samsung,huawei} · `isTargetDevice`
+DBY2 dahil · refusal mesajı çift aile. `SettingsCardGroupTest` için
+restart-after-root kartı **Bottom** yapıldı (gecikme kartı grubun kapanışıydı).
+
 ## Yayın
 | # | İstek | Durum |
 |---|---|---|
-| 17 | GitHub **"1.0 Stable initial Release"** + APK | ☑ repo kökü workflow (`huawei-app.yml` + `huawei-release.yml`); `v1.0` etiketi + release bu turda |
+| 17 | GitHub **"1.0 Stable initial Release"** + APK | ☑ YAYINDA: release `v1.0` + `Root-My-Huawei-Legacy-1.0.0.apk` (workflow yeşil: test+build+susfs+d2+publish); CI (`Huawei App CI`) TAM YEŞİL |
 
 ---
 Not: Kotlin `namespace = "dev.busung.s25uroot"` bilinçli korunuyor (upstream
