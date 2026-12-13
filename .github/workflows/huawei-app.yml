@@ -63,7 +63,14 @@ jobs:
         run: python3 tools/check_susfs_bundle.py
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew testDebugUnitTest --no-daemon 2>&1 | tee /tmp/gradle.log || {
+            RC=$?
+            echo "::error::FAILED rc=$RC :: Run unit tests"
+            tail -n 80 /tmp/gradle.log | sed 's/^/::error::/'
+            exit $RC
+          }
 
       # Release imzası (secrets) bu depoda yok: debug APK üretilir,
       # paket bütünlüğü yine doğrulanır (d2 yardımcı + SusFS baytları).
