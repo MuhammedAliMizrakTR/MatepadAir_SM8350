@@ -390,6 +390,211 @@
         "sha256": "729cd0bf26df94b45313d851194df7d82086ff8fd3f68b9f9a985500fe12e54f",
         "version": "manager-ci"
       }
+    },
+    {
+      "payloadId": "df-dby2w09-kernelsu",
+      "displayName": "MatePad Air DBY2-W09 / dirtyfrag / KernelSU",
+      "models": [
+        "DBY2-W09"
+      ],
+      "kernelVersions": [
+        "5.4.86-qgki-g34d3f879d760-dirty"
+      ],
+      "firmware": {
+        "model": "DBY2-W09",
+        "device": "dby2",
+        "incremental": "C432E1R2P1",
+        "kernelRelease": "5.4.86-qgki-g34d3f879d760-dirty",
+        "sdk": 31,
+        "abi": "arm64-v8a",
+        "pageSize": 4096
+      },
+      "flavor": "kernelsu",
+      "routePolicy": {
+        "slideRoute": "default",
+        "attempts": 1,
+        "attemptTimeoutSec": 120,
+        "p0AttemptTimeoutSec": 45,
+        "p0OffsetCache": false,
+        "prefersShellTransport": false
+      },
+      "exploit": {
+        "url": "native://libexp.so",
+        "size": 0,
+        "verifySize": false
+      },
+      "kernelsu": {
+        "url": "asset://azhl/kernelsu/ksud",
+        "size": 5557024,
+        "sha256": "ab76887f0e45cf68ed886897950493fad6a131693820eec55f6c58ebc355fe95",
+        "version": "3.3.2"
+      },
+      "payloadFile": "df-DBY2W09-kernelsu.ko",
+      "buildState": "pending-p2"
+    },
+    {
+      "payloadId": "df-dby2w09-kernelsu-next",
+      "displayName": "MatePad Air DBY2-W09 / dirtyfrag / KernelSU-Next",
+      "models": [
+        "DBY2-W09"
+      ],
+      "kernelVersions": [
+        "5.4.86-qgki-g34d3f879d760-dirty"
+      ],
+      "firmware": {
+        "model": "DBY2-W09",
+        "device": "dby2",
+        "incremental": "C432E1R2P1",
+        "kernelRelease": "5.4.86-qgki-g34d3f879d760-dirty",
+        "sdk": 31,
+        "abi": "arm64-v8a",
+        "pageSize": 4096
+      },
+      "flavor": "kernelsu-next",
+      "routePolicy": {
+        "slideRoute": "default",
+        "attempts": 1,
+        "attemptTimeoutSec": 120,
+        "p0AttemptTimeoutSec": 45,
+        "p0OffsetCache": false,
+        "prefersShellTransport": false
+      },
+      "exploit": {
+        "url": "native://libexp.so",
+        "size": 0,
+        "verifySize": false
+      },
+      "kernelsu": {
+        "url": "asset://azhl/kernelsu/ksud",
+        "size": 5557024,
+        "sha256": "ab76887f0e45cf68ed886897950493fad6a131693820eec55f6c58ebc355fe95",
+        "version": "3.3.2"
+      },
+      "payloadFile": "df-DBY2W09-kernelsu-next.ko",
+      "buildState": "pending-p2"
+    },
+    {
+      "payloadId": "df-dby2w09-resukisu",
+      "displayName": "MatePad Air DBY2-W09 / dirtyfrag / BakaSU",
+      "models": [
+        "DBY2-W09"
+      ],
+      "kernelVersions": [
+        "5.4.86-qgki-g34d3f879d760-dirty"
+      ],
+      "firmware": {
+        "model": "DBY2-W09",
+        "device": "dby2",
+        "incremental": "C432E1R2P1",
+        "kernelRelease": "5.4.86-qgki-g34d3f879d760-dirty",
+        "sdk": 31,
+        "abi": "arm64-v8a",
+        "pageSize": 4096
+      },
+      "flavor": "resukisu",
+      "routePolicy": {
+        "slideRoute": "default",
+        "attempts": 1,
+        "attemptTimeoutSec": 120,
+        "p0AttemptTimeoutSec": 45,
+        "p0OffsetCache": false,
+        "prefersShellTransport": false
+      },
+      "exploit": {
+        "url": "native://libexp.so",
+        "size": 0,
+        "verifySize": false
+      },
+      "kernelsu": {
+        "url": "asset://azhl/kernelsu/ksud",
+        "size": 5557024,
+        "sha256": "ab76887f0e45cf68ed886897950493fad6a131693820eec55f6c58ebc355fe95",
+        "version": "3.3.2"
+      },
+      "payloadFile": "df-DBY2W09-bakasu.ko",
+      "buildState": "pending-p2"
+    },
+    {
+      "payloadId": "df-dby2w09-kowsu",
+      "displayName": "MatePad Air DBY2-W09 / dirtyfrag / KowSU",
+      "models": [
+        "DBY2-W09"
+      ],
+      "kernelVersions": [
+        "5.4.86-qgki-g34d3f879d760-dirty"
+      ],
+      "firmware": {
+        "model": "DBY2-W09",
+        "device": "dby2",
+        "incremental": "C432E1R2P1",
+        "kernelRelease": "5.4.86-qgki-g34d3f879d760-dirty",
+        "sdk": 31,
+        "abi": "arm64-v8a",
+        "pageSize": 4096
+      },
+      "flavor": "kowsu",
+      "routePolicy": {
+        "slideRoute": "default",
+        "attempts": 1,
+        "attemptTimeoutSec": 120,
+        "p0AttemptTimeoutSec": 45,
+        "p0OffsetCache": false,
+        "prefersShellTransport": false
+      },
+      "exploit": {
+        "url": "native://libexp.so",
+        "size": 0,
+        "verifySize": false
+      },
+      "kernelsu": {
+        "url": "asset://azhl/kernelsu/ksud",
+        "size": 5557024,
+        "sha256": "ab76887f0e45cf68ed886897950493fad6a131693820eec55f6c58ebc355fe95",
+        "version": "3.3.2"
+      },
+      "payloadFile": "df-DBY2W09-kowsu.ko",
+      "buildState": "pending-p2"
+    },
+    {
+      "payloadId": "df-dby2w09-sukisu",
+      "displayName": "MatePad Air DBY2-W09 / dirtyfrag / SukiSU Nova",
+      "models": [
+        "DBY2-W09"
+      ],
+      "kernelVersions": [
+        "5.4.86-qgki-g34d3f879d760-dirty"
+      ],
+      "firmware": {
+        "model": "DBY2-W09",
+        "device": "dby2",
+        "incremental": "C432E1R2P1",
+        "kernelRelease": "5.4.86-qgki-g34d3f879d760-dirty",
+        "sdk": 31,
+        "abi": "arm64-v8a",
+        "pageSize": 4096
+      },
+      "flavor": "sukisu",
+      "routePolicy": {
+        "slideRoute": "default",
+        "attempts": 1,
+        "attemptTimeoutSec": 120,
+        "p0AttemptTimeoutSec": 45,
+        "p0OffsetCache": false,
+        "prefersShellTransport": false
+      },
+      "exploit": {
+        "url": "native://libexp.so",
+        "size": 0,
+        "verifySize": false
+      },
+      "kernelsu": {
+        "url": "asset://azhl/kernelsu/ksud",
+        "size": 5557024,
+        "sha256": "ab76887f0e45cf68ed886897950493fad6a131693820eec55f6c58ebc355fe95",
+        "version": "3.3.2"
+      },
+      "payloadFile": "df-DBY2W09-sukisu-nova.ko",
+      "buildState": "pending-p2"
     }
   ]
 }

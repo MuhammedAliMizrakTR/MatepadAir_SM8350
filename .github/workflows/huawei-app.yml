@@ -1,0 +1,85 @@
+# Root-My-Huawei-Legacy — uygulama CI'si (repo kökü adaptasyonu)
+# upstream: root-my-huawei-legacy/.github/workflows/ci.yml
+# Fark: path filtresi + defaults.run.working-directory + keystore'suz
+# (release imzası yok → debug derleme + paket doğrulamaları).
+name: Huawei App CI
+
+on:
+  push:
+    branches:
+      - main
+      - arena/50156882-matepadair-sm8350
+    paths:
+      - 'root-my-huawei-legacy/**'
+      - '.github/workflows/huawei-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: root-my-huawei-legacy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0 cmake;3.22.1'
+          accept-android-sdk-licenses: true
+
+      - name: Setup NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Testler upstream ile aynı; hepsi app kökünden koşar.
+      - name: Check boot handoff and root process deadlines
+        run: |
+          python3 tools/test_su_process.py
+          python3 tools/test_early_root_speed.py
+
+      - name: Verify bundled SusFS provenance
+        run: python3 tools/check_susfs_bundle.py
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      # Release imzası (secrets) bu depoda yok: debug APK üretilir,
+      # paket bütünlüğü yine doğrulanır (d2 yardımcı + SusFS baytları).
+      - name: Build APK (debug)
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Verify packaged SusFS bytes
+        run: python3 tools/check_susfs_bundle.py --apk app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Verify embedded D2 companions
+        run: python3 tools/verify_d2_helper.py app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Root-My-Huawei-Legacy-debug
+          path: root-my-huawei-legacy/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -28,3 +28,9 @@ __pycache__/
 # Root-My-Huawei-Legacy uygulaması: payload (.ko) ve gradle dosyaları
 # depoya girmezse uygulama derlenemez / çevrimdışı payload sözü tutulamaz
 !root-my-huawei-legacy/**
+# uygulama derleme çıktıları (yukarıdaki !root-my-huawei-legacy/** negasyonundan SONRA)
+root-my-huawei-legacy/**/build/
+root-my-huawei-legacy/.gradle/
+root-my-huawei-legacy/local.properties
+root-my-huawei-legacy/**/local.properties
+root-my-huawei-legacy/**/.cxx/

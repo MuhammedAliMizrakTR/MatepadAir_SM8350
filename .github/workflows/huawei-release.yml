@@ -1,0 +1,129 @@
+# Root-My-Huawei-Legacy — "1.0 Stable initial Release" yayıncısı
+# etiket (v1.0*) itilince APK derler ve release'e asset olarak yükler.
+# Release anahtarı (secrets KEYSTORE_*) yokken debug imzalı APK yayınlanır;
+# anahtar eklendiğinde assembleRelease'e geçmek için yalnızca bu dosyadaki
+# iki satır değişir (yorumlu "Build APK (release)" adımına bak).
+name: Huawei Release
+
+on:
+  push:
+    tags:
+      - 'v1.0*'
+      - 'v1.*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Release tag
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Build & publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: root-my-huawei-legacy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0 cmake;3.22.1'
+          accept-android-sdk-licenses: true
+
+      - name: Setup NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify bundled SusFS provenance
+        run: python3 tools/check_susfs_bundle.py
+
+      # RELEASE ANAHTARI YOKKEN: debug imzalı APK yayınlanır.
+      # Secrets eklendikçe bu adımın yerine alınacak:
+      #   - name: Decode signing keystore   (upstream ci.yml'deki adım)
+      #   - name: Build APK (release)  → ./gradlew assembleRelease --no-daemon
+      - name: Build APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Verify packaged SusFS bytes
+        run: python3 tools/check_susfs_bundle.py --apk app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Verify embedded D2 companions
+        run: python3 tools/verify_d2_helper.py app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Stage APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION_NAME="$(grep -oE 'appVersionBase[[:space:]]*=[[:space:]]*\"[^\"]+\"' app/build.gradle.kts | head -n 1 | cut -d'"' -f2)"
+          mkdir -p "$RUNNER_TEMP/rel"
+          cp app/build/outputs/apk/debug/*.apk \
+            "$RUNNER_TEMP/rel/Root-My-Huawei-Legacy-${VERSION_NAME}.apk"
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
+          APK="$RUNNER_TEMP/rel/Root-My-Huawei-Legacy-${VERSION_NAME}.apk"
+          NOTES="$RUNNER_TEMP/rel/notes.md"
+          {
+            echo "## Root-My-Huawei-Legacy ${VERSION_NAME} — Stable initial Release"
+            echo
+            echo "**Huawei MatePad Air DBY2-W09** için tek tıkla ephemeral root."
+            echo "Yapımcı: **Mualiy (MuhammedAliTR)**."
+            echo
+            echo "### Bu sürümde"
+            echo
+            echo "- İlk kararlı sürüm: paket \`com.neo.root.huawei.legacy\`, minSdk 28 / targetSdk 37"
+            echo "- Shizuku yöntemi + Kablosuz ADB + Çalışma yönetimi (foto2 tümü)"
+            echo "- İlk kilit açmadan önce root (açılış yardımcısı ile)"
+            echo "- Açılışta root · Otomatik yazılımsal yeniden başlatma"
+            echo "- KernelSU / KernelSU-Next / BakaSU / KowSU / SukiSU Nova"
+            echo "- SusFS entegrasyonu (hedef 2.3.0)"
+            echo "- Yeni ikon: beyaz zemin + Huawei kırmızı + yeşil yaprak"
+            echo
+            echo "### Notlar"
+            echo
+            echo "- **Geçici (ephemeral) root**: reboot'ta sıfırlanır; bootloader kilidi açık değil."
+            echo "- Denemeden önce **HiSuite yedeklemesi** yapın."
+            echo "- DBY2-W09 kernel yükleri (df-DBY2W09-*.ko) P2 çıktısıyla etkinleşir; bu sürüm"
+            echo "  profil/altyapıyı taşır (buildState: pending-p2)."
+            echo "- Bu APK **debug anahtarıyla** imzalanmıştır (release anahtarı CI secrets'a"
+            echo "  eklendiğinde yeniden yayınlanacaktır)."
+            echo "- CI derlemesi: \`Huawei App CI\` workflow'u."
+          } > "$NOTES"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "1.0 Stable initial Release" --notes-file "$NOTES"
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --target "$GITHUB_SHA" \
+              --title "1.0 Stable initial Release" \
+              --notes-file "$NOTES"
+          fi

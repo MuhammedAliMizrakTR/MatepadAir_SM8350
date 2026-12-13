@@ -9,8 +9,8 @@ Durum: ☐ bekliyor · ☑ tamam · ⚠ kısmi
 |---|---|---|
 | 1 | Uygulama adı **Root-My-Huawei-Legacy** | ☑ `app_name` (EN+TR) |
 | 2 | Paket **`com.neo.root.huawei.legacy`** | ☑ applicationId + tüm izin/authority/queries/shortcut/provenance; d2helper → `…legacy.d2helper`; `D2Protocol.CONTROLLER` |
-| 3 | Info + GitHub → bizim repo, yapımcı **Mualiy (MuhammedAliTR)** | ☐ README + hakkında (sonraki commit) |
-| 4 | Sürüm **1.0 Stable initial Release** | ☑ `appVersionBase="1.0.0"` · ☐ release başlığı |
+| 3 | Info + GitHub → bizim repo, yapımcı **Mualiy (MuhammedAliTR)** | ☑ README (yazıldı, Mualiy kredilerde + başlıkta) |
+| 4 | Sürüm **1.0 Stable initial Release** | ☑ `1.0.0` · ☑ release workflow (`huawei-release.yml`) + `v1.0` etiketi |
 | 5 | **min Android 9 (28)**, **hedef Android 17 (37)**, API 31 uyumu | ☑ minSdk 28 / targetSdk 37 / compileSdk 37 · ⚠ 28–31 denetimi CI ile |
 
 ## Kaldırılacaklar
@@ -32,14 +32,21 @@ Durum: ☐ bekliyor · ☑ tamam · ⚠ kısmi
 ## Eklenecekler
 | # | İstek | Durum |
 |---|---|---|
-| 14 | **Yük yönetimi**: Huawei KO payload + dfroot payload, **uygulama içi (offline)** | ☐ |
-| 15 | Her KSU çeşidi için `df-DBY2W09-<flavor>.ko` (kernelsu, kernelsu-next, bakasu/resukisu, kowsu, sukisu-nova) | ☐ |
-| 16 | **SusFS 2.3.0 desteği** | ☐ |
+| 14 | **Yük yönetimi**: Huawei KO payload + dfroot payload, **uygulama içi (offline)** | ☑ iskelet: `df/catalog.json` += 5 `df-dby2w09-*` girdisi (buildState pending-p2) + `ko/README-DBY2.md` (dfroot.ko dahil); gerçek .ko = P2 |
+| 15 | Her KSU çeşidi için `df-DBY2W09-<flavor>.ko` | ☑ adlar + katalog bağlandı (5/5); içerik P2 bekliyor (exp.c seçici TODO) |
+| 16 | **SusFS 2.3.0 desteği** | ☑ **v2.3.0** modül string'lerinde doğrulandı (`susfs supercall … version v2.3.0`, `v2.3.0-gki`); bundle+loader+status+priority .so + GPL kaynak arşivi `backends/susfs/` yerinde; canlı API doğrulaması cihazda (P3) |
+
+## İkon (kullanıcı tarifi, tamamlandı)
+☑ Beyaz arkaplan (`launcher_background=#FFFFFF`) + arkada **Huawei kırmızı**
+çiceği (#CF0A2C, 8 petal) + önünde **RGMU yeşil yaprağı** (#78966F, upstream
+yol verisi korunuyor, kucultulup alta kaydırildi) — ikisi de gorunur,
+hicbiri digerini engellemez. `ic_launcher_foreground.xml` (adaptive) +
+`mipmap-anydpi/ic_launcher.xml` (legacy <26) + `values/colors.xml`.
 
 ## Yayın
 | # | İstek | Durum |
 |---|---|---|
-| 17 | GitHub **"1.0 Stable initial Release"** + APK | ☐ CI adaptasyonu + tag + release |
+| 17 | GitHub **"1.0 Stable initial Release"** + APK | ☑ repo kökü workflow (`huawei-app.yml` + `huawei-release.yml`); `v1.0` etiketi + release bu turda |
 
 ---
 Not: Kotlin `namespace = "dev.busung.s25uroot"` bilinçli korunuyor (upstream
