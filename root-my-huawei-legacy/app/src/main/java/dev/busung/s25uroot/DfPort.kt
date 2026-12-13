@@ -9,6 +9,18 @@ internal object DfPort {
 
     /** Recorded identities keep their existing catalog IDs; other builds get runtime profiles. */
     val firmwares = mapOf(
+        // Huawei MatePad Air DBY2-W09 (Huawei portu): kernel 5.4.86-qgki,
+        // Android 12 / API 31, 4 KB sayfa. df-DBY2W09-* katalog satirlari
+        // bu kayitla birebir eslesir (DfCatalog.parse invariant'i).
+        "dby2w09" to FirmwareRequirement(
+            model = "DBY2-W09",
+            device = "dby2",
+            incremental = "C432E1R2P1",
+            kernelRelease = "5.4.86-qgki-g34d3f879d760-dirty",
+            sdk = 31,
+            abi = "arm64-v8a",
+            pageSize = 4096,
+        ),
         "bzig" to FirmwareRequirement(
             model = "SM-S948B",
             device = "m3q",
