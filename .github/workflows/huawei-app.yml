@@ -67,6 +67,7 @@ jobs:
 
       # Release imzası (secrets) bu depoda yok: debug APK üretilir,
       # paket bütünlüğü yine doğrulanır (d2 yardımcı + SusFS baytları).
+      - name: Build APK (debug)
         run: |
           set -o pipefail
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/gradle.log || {

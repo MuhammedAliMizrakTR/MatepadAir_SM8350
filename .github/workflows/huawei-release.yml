@@ -63,6 +63,7 @@ jobs:
       # Secrets eklendikçe bu adımın yerine alınacak:
       #   - name: Decode signing keystore   (upstream ci.yml'deki adım)
       #   - name: Build APK (release)  → ./gradlew assembleRelease --no-daemon
+      - name: Build APK
         run: |
           set -o pipefail
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/gradle.log || {
