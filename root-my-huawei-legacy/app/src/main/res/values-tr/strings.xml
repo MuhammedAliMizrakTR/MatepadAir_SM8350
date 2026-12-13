@@ -807,7 +807,7 @@
     </plurals>
     <string name="install_m3q_attempted_boot">Bu açılışta zaten bir root denemesi yapıldı. Yeniden denemeden veya arka ucu değiştirmeden önce telefonu tamamen yeniden başlatın. Kullanıcı alanını yeniden başlatmak yeterli değildir.</string>
     <string name="d2_title">Açılış yardımcısı</string>
-    <string name="d2_summary">İlk kilit açılmadan önce root'u geri yükleyen açılış yardımcısını kurar ve yönetir. Kurulumdan sonra Açılışta root kapalı olsa bile otomatik çalışır.</string>
+    <string name="d2_summary">İlk kilit açılmadan önce root\'u geri yükleyen açılış yardımcısını kurar ve yönetir. Kurulumdan sonra Açılışta root kapalı olsa bile otomatik çalışır.</string>
     <string name="d2_working">Lütfen bekleyin…</string>
     <string name="d2_not_installed">Tek seferlik kurulum gerekiyor</string>
     <string name="d2_install_needed">Yardımcı yüklenmeye hazır</string>
