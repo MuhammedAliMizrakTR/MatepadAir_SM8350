@@ -69,8 +69,9 @@ jobs:
             RC=$?
             EXCERPT="$(grep -A 25 'FAILURE:' /tmp/gradle.log | head -30 || true)"
             if [ -z "$EXCERPT" ]; then EXCERPT="$(tail -n 12 /tmp/gradle.log)"; fi
-            EXCERPT="$(printf '%s' "$EXCERPT" | tr '\n' '|' | cut -c1-3000)"
-            echo "::error::GRADLE rc=$RC [unit tests] $EXCERPT"
+            EXCERPT="$(printf '%s' "$EXCERPT" | tr '\n' '|' | cut -c1-2000)"
+            FAILS="$(python3 tools/ci_test_fails.py || true)"
+            echo "::error::GRADLE rc=$RC [unit tests] $EXCERPT || TESTS: $FAILS"
             exit $RC
           }
 
