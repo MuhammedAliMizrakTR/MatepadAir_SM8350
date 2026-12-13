@@ -1,0 +1,19 @@
+# Android shell assets must remain executable text after a Windows checkout.
+*.sh text eol=lf
+# Compatibility patches are hashed byte-for-byte by the backend pipeline;
+# a CRLF checkout breaks every checksum on Windows.
+*.patch text eol=lf
+/gradlew text eol=lf
+
+# Preserve the source patch exactly, including the Samsung source CRLF context.
+/backends/susfs/audit-fixes.patch -text
+# Leading context spaces/tabs are part of the patch payload.
+/backends/susfs/dispatcher.patch -text -whitespace
+
+# The repair diff also contains original CRLF source context.
+/docs/susfs-repairs-20261103/native.patch -text -whitespace
+/docs/susfs-maintenance-20261122/native.patch -text -whitespace
+/docs/susfs-concealment-20261210/native.patch -text -eol -whitespace
+
+# Vendored DirtyFrag LKM sources are hashed byte-for-byte in provenance.json.
+/app/src/main/cpp/dirtyfrag/lkm/* text eol=lf

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "sourceCommit": "96eaac16310f1b9c4b5efa8941b9b42537406cc8",
+  "module": {
+    "file": "susfs_guard_lkm.ko",
+    "sha256": "f69615df11842085fc684382ef7043e279ce3b71f103da821bd058f17e2a2809",
+    "bytes": 621160
+  },
+  "loader": {
+    "file": "librmgususfs_loader.so",
+    "sha256": "6c7432cd50c1de0e0337d754871082687267c8f02f57bd05f7c445cb8a6a0b3c"
+  },
+  "status": {
+    "file": "librmgususfs_status.so",
+    "sha256": "61615ab342beb593d3132e46a72f0c4b2a4b5cc81843d9ff1e983dcfddda465d"
+  },
+  "priorityControl": {
+    "file": "librmgususfs_priority.so",
+    "sha256": "531750059f934b2aaeaa6000a5d2775a978c9832fdbd33753cf4dd7a2892fb5d"
+  }
+}

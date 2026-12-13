@@ -1,0 +1,63 @@
+{
+  "driver_version": 35189,
+  "uapi_version": 7,
+  "upstream_commit": "2fdbb653c467b3335d3a3d17c279a4fd750ff5d9",
+  "rebased_patch": {
+    "path": "samsung-compat-35189.patch",
+    "size": 74828,
+    "sha256": "17942af64785877ee2752f01bd681df7ac7ae25cdd35fe94acf52fc01cd5deb9"
+  },
+  "outputs": {
+    "ksud": {
+      "size": 6664696,
+      "sha256": "729cd0bf26df94b45313d851194df7d82086ff8fd3f68b9f9a985500fe12e54f"
+    },
+    "kernelsu.ko": {
+      "size": 634624,
+      "sha256": "022da64ba8d535e4e4069e6ec5f1c17d2bcb1fc353a7cfe53c262dc6abd2cc86"
+    },
+    "helper": {
+      "size": 24232,
+      "sha256": "30d53f5da7e1203f70eff059d163cd3394e41a1dd5f70189d7256766e1bc8f3f"
+    }
+  },
+  "toolchains": {
+    "daemon_rust": "1.98.1"
+  },
+  "created_utc": "2026-12-13",
+  "app_base_commit": "806590b9edf02785721b5e735f54934dd8fd9fca",
+  "upstream_repository": "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU",
+  "previous_upstream_commit": "d481f4d0965a418fbe5bb7d9986306d6f5d3735a",
+  "upstream_commit_count": 4193,
+  "manager_required_uapi": 7,
+  "daemon_version": "manager-ci",
+  "validation": {
+    "kernel_build": "passed",
+    "daemon_build": "passed",
+    "exact_driver_in_daemon": "passed",
+    "apk_build": "passed (GitHub Actions)",
+    "device_test": "not run",
+    "android_unit_tests": "passed (GitHub Actions)"
+  },
+  "patched_source_sha256": {
+    "kernel/Kbuild": "01998d362f6ba7f689f1fc6413a133246e520fd103af6c4e4ab9f77310f170a9",
+    "kernel/compat/samsung_defex.c": "d7615f3db9af2d5ba3d5e4580db6732a71a72ee9d29081da62dfdf73f860a148",
+    "kernel/compat/samsung_defex.h": "f50410ca28b421ba61f4bf10aca611f50b2ea150b8d0c508fbeb119194f0e387",
+    "kernel/compat/samsung_kdp.c": "d1f3da9d0a1c5eb85ef5c57808d395e1a32711acd73f42918098f2f2bd94ecc3",
+    "kernel/core/init.c": "3fc8286cb730d9a0989418039c2d9e959b0c8fd0084621dfb2865f1e8ea9c9e4",
+    "kernel/feature/selinux_hide.c": "55d1a21c93abc1da8d748fbc73c4c267768c332ac3699da41dc0daecda418b56",
+    "kernel/feature/sucompat.c": "8b32fb52b1ba2208ece9f813be39252728a0a5bc073f013a812cb6f8ea34ce4a",
+    "kernel/hook/arm64/patch_memory.c": "f21056d5c780c52f6e42cb7eb8c976555b9c4ff6da7368bc03094cac23dca4eb",
+    "kernel/hook/arm64/syscall_hook.c": "74d41d8bee979df90343954bd423babfc4fee2bd4aa435e80c3f51da42a2ba07",
+    "kernel/hook/syscall_hook.h": "3d266eee4bdfdd1f4feff2c47cafe488033f1e04eb56711665dc944ce63b8882",
+    "kernel/hook/syscall_hook_manager.c": "3718648291509922180f66237beebc9bbcbe7ddd5e39ccc32689f321d76b22dd",
+    "kernel/hook/tp_marker.c": "7db7450a53c82e4d454460cbe25c1ce1fe714dbf3555104aea5cd6683d4d9b5a",
+    "kernel/include/ksu_samsung_kdp.h": "cbf754febc1afc5ba794f8d00ba9106bd6f292bee829e85ee058967a6a09177e",
+    "kernel/policy/app_profile.c": "7f487350a59e58b453773f4d0fd971936536ebdf7f633fc77b0cb5bb181eb601",
+    "kernel/selinux/selinux.c": "8acc0e979b9d2f242dd16af856dda99bb866f9a62781f71b18cacb1995d43489",
+    "userspace/ksud/src/late_load.rs": "00c3421863ab3b9b5a8ce4f34a8f66877093e32559c390e0c2a80f81b1bd7145",
+    "userspace/ksud/src/soft_reboot.rs": "7550112226eb681723272611d635789a47842007f068323059894e9a9c77c309",
+    "userspace/ksud/src/utils.rs": "22bc085e31cce92a6ea2b1c42ee08c17eaed16402afff227ef70717dc3b4f37a"
+  },
+  "app_version": "1.4.18"
+}

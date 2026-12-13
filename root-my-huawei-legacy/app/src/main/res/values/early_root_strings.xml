@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="early_root_title">Root before first unlock</string>
+    <string name="early_root_summary">Restore root automatically while the phone is still locked. Uses your boot delay and selected backend.</string>
+    <string name="early_root_needs_boot_root">Enable Root on boot first.</string>
+    <string name="early_root_checking">Checking boot helper readiness…</string>
+    <string name="early_root_needs_helper">Install the boot helper from the Boot helper section.</string>
+    <string name="early_root_untrusted_helper">Set up the matching boot helper from the Boot helper section.</string>
+    <string name="early_root_needs_helper_update">Update the boot helper from the Boot helper section.</string>
+    <string name="early_root_needs_reboot">Fully reboot the phone to finish the helper update.</string>
+    <string name="early_root_needs_activation">Activate the updated boot helper to enable root before first unlock.</string>
+    <string name="early_root_activate_helper">Activate boot helper</string>
+    <string name="early_root_helper_unavailable">The boot helper is not responding. Retrying automatically… If this continues, activate it from the Boot helper section.</string>
+    <string name="early_root_device_unavailable">The boot helper could not read the kernel identity. Update it from the Boot helper section, then fully reboot.</string>
+    <string name="early_root_unsupported">Available with the bundled DirtyFrag backend on supported S26 Ultra firmware.</string>
+    <string name="early_root_starting">Restoring root…</string>
+    <string name="early_root_setup">Finishing root setup…</string>
+    <string name="early_root_failed">Early root did not finish.</string>
+</resources>

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "sourceCommit": "96eaac16310f1b9c4b5efa8941b9b42537406cc8",
+  "sourceTree": "aa36d4df5ddf13c40200e86a01bf36851535af7b",
+  "sourceParent": "5aa17dbd8a5c6377d3ad1462ae5d79672b0603ff",
+  "sourceArchive": "source.tar.gz",
+  "sourceArchiveSha256": "9cb0af98abfe850ab0190f65788de7734cc94c1268815de2edf326c2dc95ce43",
+  "module": {
+    "path": "app/src/main/assets/susfs/susfs_guard_lkm.ko",
+    "bytes": 621160,
+    "sha256": "f69615df11842085fc684382ef7043e279ce3b71f103da821bd058f17e2a2809"
+  },
+  "validation": {
+    "hardwareValidated": false,
+    "acceptedHardwareBaseline": {
+      "sourceCommit": "05c9e5cecdf7453ae80179ea42c372ffb1835203",
+      "moduleSha256": "8221c8a85d7301276684679f8b383d9f13181f83700e9370d0ab38434407b0d9",
+      "result": "Maintainer accepted the exact 1.3.6 lock-fix candidate on 2026-11-09; see docs/susfs-lock-fix-20261109/phone-validation.json."
+    },
+    "moduleStatusLockOrderFix": "docs/susfs-lock-fix-20261109/README.md",
+    "btiProbeFix": "docs/susfs-bti-fix-20261110/README.md",
+    "nativeQualificationRun": "48434659368",
+    "kernelImports": 140,
+    "syscallWrappers": 27,
+    "deviceValidation": "Host regressions and ARM64 compilation qualify the maintenance changes. This module has no separate phone or long-uptime validation.",
+    "redirectEntryFallback": "docs/susfs-redirect-fix-20261110/README.md",
+    "acceptedHardwareCandidate": {
+      "schema": 1,
+      "date": "2026-11-10",
+      "result": "passed",
+      "evidenceType": "Maintainer confirmation in conversation and supplied read-only startup output",
+      "sourceCommit": "37e2d78e2948d710141ae85acff67b23f27066c9",
+      "moduleSha256": "c961ede7db5b7365bb49db0e707c07823f75a0b993c67d26d5111d0a8f2f0ffa",
+      "testedApkSha256": "10e47bb2f5db4cc243bd80ecdd9eca12bc36fedfc4ecf818b609688a2492b8a4",
+      "testedAppCommit": "358a43f35520adc24a553fee1672966f5f7b4a75",
+      "testContext": "Signed RootMyGalaxyUltra-redirect-fix-test1.apk, supplied with full-reboot and root/SusFS reactivation instructions.",
+      "confirmation": "Previous chat broke. But I confirm that the fix works",
+      "observedStartup": {
+        "armed": true,
+        "entries": "5/5",
+        "hits": 0,
+        "init_rc": 0,
+        "symbols_checked": true,
+        "missing": "none",
+        "route": "kprobe",
+        "probe_rc": 0
+      },
+      "scope": "Maintainer-reported successful SusFS operation and all five redirect entries armed in the diagnostic-bearing candidate.",
+      "limitations": [
+        "The supplied rule table was empty and hit count was zero; this output does not demonstrate redirect-rule execution.",
+        "The production module removes temporary startup diagnostics and has a different hash; it is covered by build and regression checks, not a separate phone confirmation.",
+        "No new unload/restoration, detector or long-uptime measurement was supplied."
+      ]
+    },
+    "maintenanceReview": "docs/susfs-concealment-20261210/README.md"
+  },
+  "priorityControl": {
+    "path": "app/src/main/jniLibs/arm64-v8a/librmgususfs_priority.so",
+    "sha256": "531750059f934b2aaeaa6000a5d2775a978c9832fdbd33753cf4dd7a2892fb5d",
+    "bytes": 7072
+  },
+  "loader": {
+    "path": "app/src/main/jniLibs/arm64-v8a/librmgususfs_loader.so",
+    "bytes": 31720,
+    "sha256": "6c7432cd50c1de0e0337d754871082687267c8f02f57bd05f7c445cb8a6a0b3c"
+  },
+  "status": {
+    "path": "app/src/main/jniLibs/arm64-v8a/librmgususfs_status.so",
+    "bytes": 5624,
+    "sha256": "61615ab342beb593d3132e46a72f0c4b2a4b5cc81843d9ff1e983dcfddda465d"
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "backend": "kernelsu",
+    "source": "bec9c1347472e26d3d7c46cccb7be801a9c9a6b9",
+    "driver_sha256": "30d691d71cb9fafca4cd30fcd5c96a8e8893a8be592370788e53ce280d3d2763",
+    "functions": {
+      "ksu_uid_should_umount": {
+        "size": 464,
+        "binding": "STB_GLOBAL"
+      },
+      "ksu_is_uid_granted_root": {
+        "size": 240,
+        "binding": "STB_GLOBAL"
+      }
+    }
+  },
+  {
+    "backend": "kernelsu-next",
+    "source": "cefb048b069b7439fb4020d043de2d338dbc00fa",
+    "driver_sha256": "b35b6c7ff5c517611d18602bd0b38ac4dcf0b035fe458f93bfe2c7de350d1af8",
+    "functions": {
+      "ksu_uid_should_umount": {
+        "size": 464,
+        "binding": "STB_GLOBAL"
+      },
+      "ksu_is_uid_granted_root": {
+        "size": 240,
+        "binding": "STB_GLOBAL"
+      }
+    }
+  },
+  {
+    "backend": "resukisu",
+    "source": "516d3e87fbc986ccefdde2c2765f1700612441a9",
+    "driver_sha256": "a6e3031dff09716ade3639df3f98e73d8547c6517d8731a966f34aee95e4a4bb",
+    "functions": {
+      "ksu_is_uid_granted_root": {
+        "size": 204,
+        "binding": "STB_GLOBAL"
+      },
+      "ksu_uid_should_umount": {
+        "size": 424,
+        "binding": "STB_GLOBAL"
+      }
+    }
+  },
+  {
+    "backend": "kowsu",
+    "source": "6ecdd69224fe6769e6c8715a4ef2b91602b23362",
+    "driver_sha256": "51b5f108f106a2a505eb79f03259137370019c17c671684cae866efd6995e278",
+    "functions": {
+      "ksu_uid_should_umount": {
+        "size": 464,
+        "binding": "STB_GLOBAL"
+      },
+      "ksu_is_uid_granted_root": {
+        "size": 240,
+        "binding": "STB_GLOBAL"
+      }
+    }
+  }
+]

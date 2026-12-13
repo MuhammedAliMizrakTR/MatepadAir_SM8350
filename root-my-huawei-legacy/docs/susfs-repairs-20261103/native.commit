@@ -1,0 +1,6 @@
+tree db1648df75d104249d29fc4533912e4ba4722561
+parent 98d2fe68f28647deec322311247fb12ab2601da5
+author Codex <codex@openai.com> 1793740662 +0100
+committer Codex <codex@openai.com> 1793740662 +0100
+
+Verify complete fdinfo rollback and audited compiler ABI delta

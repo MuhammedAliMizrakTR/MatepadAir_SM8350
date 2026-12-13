@@ -24,3 +24,7 @@ signing.properties
 # Python cache
 __pycache__/
 *.pyc
+
+# Root-My-Huawei-Legacy uygulaması: payload (.ko) ve gradle dosyaları
+# depoya girmezse uygulama derlenemez / çevrimdışı payload sözü tutulamaz
+!root-my-huawei-legacy/**
