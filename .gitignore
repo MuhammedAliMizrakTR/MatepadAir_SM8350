@@ -24,3 +24,6 @@ signing.properties
 # Python cache
 __pycache__/
 *.pyc
+
+# DirtyFrag fork (mitschud/DirtyFrag vendor, GPL-2.0) - ustteki genel desenleri as
+!dirtyfrag/**

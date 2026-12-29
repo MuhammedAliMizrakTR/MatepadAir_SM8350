@@ -75,6 +75,23 @@ tools/dfcanary/build.sh && tools/dfcanary/push_and_run.sh
 # 3) Raporu incele: reports/probe-*.txt + reports/dfcanary-report.txt
 ```
 
+## DirtyFrag uygulaması (fork, kullanıma hazır)
+
+`dirtyfrag/` — **mitschud/DirtyFrag v1.19 vendor** (GPL-2.0, LICENSE korunur, yukarıdaki
+kural gereği ayrı alt dizinde). Tek işlevsel fark: **Huawei MatePad Air DBY2-W09** için
+`dfroot-huawei-5.4.ko` satırı (`{kmi=12, kernel 5.4}`) — P1 alpha kazanımlarıyla offline
+derlendi (vermagic cihazla birebir, `__versions=0` → CRC kapısı yapısal bypass, 10.9 KB).
+
+- Kurulum + koşu günlüğü rehberi: **docs/10-dirtyfrag-app.md**
+- APK: `DirtyFrag-v<tag>-dby2.apk` (release; tag push'unda CI üretir)
+- `.ko` derleme reçetesi (kanıtlanmış komutlar): docs/10 §2
+- Ayakta kalan kapılar: `MODULE_SIG_FORCE` (sysfs yolu 5.4'te kilitli — doğrulandı),
+  `CAP_SYS_MODULE` bounding set'i, HOS SELinux policy — koşu günlüğü hangi aşamada
+  durduğunu basar.
+
+> Eski `root-my-huawei-legacy` portu `arena/50156882-matepadair-sm8350` dalında durur;
+> `main`/bu dal `dirtyfrag/` fork'una odaklıdır.
+
 ## Kaynaklar
 
 - [diabl0w/DFRoot](https://github.com/diabl0w/DFRoot) — DirtyFrag Android loader (GPL-2.0-only)
