@@ -43,9 +43,20 @@ jobs:
       # gerekli degildi ve bir kez hata verdi — dogrudan sdkmanager kullan.
       - name: Install SDK pieces
         run: |
+          set -o pipefail
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" "cmake;3.22.1" "ndk;28.0.13004108"
+          SDKM="$(command -v sdkmanager || find "$ANDROID_HOME" -name sdkmanager | head -1)"
+          echo "sdkmanager: ${SDKM:-MISSING}"
+          ls "$ANDROID_HOME/cmdline-tools" 2>/dev/null || echo "no cmdline-tools dir"
+          [ -n "$SDKM" ] || { echo "::error::sdkmanager bulunamadi ANDROID_HOME=$ANDROID_HOME"; exit 1; }
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platform-tools" "platforms;android-37.0" "build-tools;36.0.0" "cmake;3.22.1" "ndk;28.0.13004108" 2>&1 | tee /tmp/sdk.log
+          RC=${PIPESTATUS[0]}
+          if [ "$RC" -ne 0 ]; then
+            TAIL="$(tail -8 /tmp/sdk.log | tr '\n' '|' | cut -c1-2000)"
+            echo "::error::SDKMANAGER rc=$RC $TAIL"
+            exit "$RC"
+          fi
 
       - uses: gradle/actions/setup-gradle@v4
 
