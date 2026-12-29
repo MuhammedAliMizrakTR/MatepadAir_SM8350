@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.19-dby2.2
+
+`versionCode` 39, `versionName` 1.19-dby2.2. The second on-device run got all the way to the
+trigger - the carrier write landed (probe-selected libGLESv2_adreno.so, verified), libc++ took
+the shellcode and trampoline, the hook was triggered - and then nothing happened: no /dev/df,
+timeout, cleanup. This release replaces the trigger.
+
+### The trigger moves to the epoll family in libc.so
+
+The shellcode only acts when `uid == 0 && gettid() == 1` - init's main thread. Upstream's
+design assumed OneUI init logs through iostream, so the orphan's exit makes init's main thread
+construct `ostream::sentry` through the patched libc++ page and the payload fires there.
+HOS init does not log through iostream, and Huawei's init main thread never calls that
+symbol at all - the run log proves it: every stage before the trigger verified byte-for-byte,
+then no marker appeared in ten seconds.
+
+But a page-cache patch lands in place: the already-running init sees the trampoline the
+moment its own instruction page is rewritten. init's main loop calls epoll_wait on every
+iteration, through libc.so, so the new hook candidates are `epoll_pwait` and `epoll_wait`
+in /system/lib64/libc.so, in that order, followed by the two Samsung candidates. The orphan
+exit still wakes init's main thread; its next epoll_wait call hits the trampoline and the
+payload fires exactly where it did on Samsung - init, uid 0, thread 1, default namespace.
+
+Two guards come with this. The displaced first instruction is re-executed inside the blob,
+so any candidate whose first instruction is PC-relative (a tailcall B, ADRP, literal load)
+is refused and the next candidate is tried. And each placed hook keeps its own restore state
+(up to 8) so a failed run cleans every trampoline it laid - the /dev/df mutex already makes
+multiple hooks safe: first fire wins, the rest return.
+
+### The grandchild no longer assumes Samsung's insmod
+
+Upstream exec'd /vendor/bin/insmod after setting `u:r:vendor_modprobe:s0`. HOS may ship the
+toybox insmod applet at /system/bin/insmod instead, or allow module loading from init itself.
+The grandchild now tries every (exec context, path) combo - vendor_modprobe/vendor,
+init/vendor, init/system, vendor_modprobe/system - and writes a /dev/dfie0 marker when all
+execve calls failed, which separates "no insmod binary or no transition allowed" from "the
+kernel rejected the module" in the next run log.
+
+
 ## 1.19-dby2.1
 
 `versionCode` 38, `versionName` 1.19-dby2.1. Two fixes from the first on-device run on the

@@ -16,6 +16,9 @@ depoya çevrildi.
 ## Uyarılar
 - Root **geçicidir**: yeniden başlatınca tamamen kaybolur (kurtarma yolu da bu).
 - Cihaz kerneli `5.4.86-qgki` değilse çalışmaz (koşu günlüğü seçimi basar).
+- dby2.2: tetikleyici libc.so epoll ailesine taşındı (HOS init iostream kullanmıyor);
+  insmod yolları artık 4 kombinasyon denenir (`/dev/dfie0` marker'ı exec-fail gösterir);
+  log'da `hook i/4` satırları hangi sitelerin yamalandığını basar.
 - dby2.1: ko hedefi artık koşu sırasında probe'lanır — log `ko_target probe i/N`
   satırlarını basar; carrier açılamazsa sıradaki aday denenir.
 - `MODULE_SIG_FORCE=y` + `CAP_SYS_MODULE` kapıları cihazda doğrulanmadı;

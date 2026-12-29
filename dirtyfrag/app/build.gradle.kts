@@ -22,8 +22,8 @@ android {
         // (dfroot-huawei-5.4.ko) + probe-based ko_target selection after the first on-device
         // run (see docs/10 section 6). Our release workflow does not scrape CHANGELOG, but the
         // section still exists there so `## <version>` stays in step with the file.
-        versionCode = 38
-        versionName = "1.19-dby2.1"
+        versionCode = 39
+        versionName = "1.19-dby2.2"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

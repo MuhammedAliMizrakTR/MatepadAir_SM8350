@@ -143,3 +143,40 @@ satırı `MuhammedAliMizrakTR/MatepadAir_SM8350`'e çevrildi.
 geçer (app-openable sınıf kanıtlandı) → `patch: <apex-araç> <- dfroot.ko` → chain devam.
 Takılırsa log'daki `ko_target probe i/N` satırları hangi adayın hangi kanalda düştüğünü
 gösterir.
+## 7. Cihaz testi 2 (2026-12-13, dby2.2) — tetikleyici analiz ve epoll fix
+
+**Run 2 (dby2.1) logu — zincir neredeyse bitti:**
+`ko_target: 16 candidate(s)` → adaylar sırayla probe → `libbinderdebug` boş çıkınca boyut
+filtresi eldi → enumerated en büyük `/vendor/lib64/libGLESv2_adreno.so` (4.5MB, **via
+crash_dump64**) → `patched 16 bytes` + `probe OK` → **`patched 10880 bytes` (ko carrier
+YAZILDI, verify ✓)** → libc++ shellcode+trampoline ✓ → `Triggering hook...` → 10 sn
+marker YOK → `EXPLOIT FAILED: CHECK LOGCAT & DMESG`.
+
+**Kök neden (kod analizi):** shellcode yalnız `uid==0 && gettid()==1` iken çalışır ve
+`/vendor/bin/insmod`'u `u:r:vendor_modprobe:s0` bağlamında exec'ler. Samsung'da orphan
+exit'i OneUI init'in iostream loglamasını tetikler → init ana thread'i yamalı libc++
+sayfasındaki `ostream::sentry`'ye girer → payload ORADA yanar. **HOS init iostream
+kullanmıyor** → hook hiç yanmadı (log: hiçbir marker yok — yazma primitifi, carrier,
+shellcode hepsi verify ✓ ama tetik ölü).
+
+**dby2.2 fix'leri:**
+1. **Hook adayları:** `/system/lib64/libc.so :: epoll_pwait` → `epoll_wait` → (Samsung
+   yolu korunur) libc++ sentry → libbase LogMessage. Page-cache yazımı **in-place** olduğu
+   için ÇALIŞAN init, kendi libc.so sayfası yamalanınca bir SONRAKİ `epoll_wait` çağrısında
+   trambolini görür; orphan exit init'i uyandırıp loop'a geri sokar → ~1 sn içinde ateş.
+2. **PC-relative koruması:** yerinden edilen ilk instruction slack içinde tekrar
+   çalıştırılır — tailcall `B`/ADRP/literal load olan site reddedilir, sıradaki adaya geçilir.
+3. **Çoklu hook + restore:** her hook kendi `PatchRestore`'unu tutar (max 8); `/dev/df`
+   mutex çoklu hook'u güvenli kılar (ilk ateş kazanır).
+4. **insmod fallback zinciri (shellcode):** (vendor_modprobe, /vendor/bin/insmod) →
+   (init, /vendor/bin/insmod) → (init, /system/bin/insmod) → (vendor_modprobe,
+   /system/bin/insmod); hepsi fail → `/dev/dfie0` marker (exec yolu yok ≠ kernel reddi).
+5. PAC/BTI notu: parser PACIASP/BTI ön sözlü atlayıp hook'u +4'e koyar — PACIASP yerinde
+   çalışır (lr imzalanır ✓), BTI landing pad yerinde kalır (indirect çağıranlar ✓), shellcode
+   giriş/jmpback doğrudan `B` (BTI denetimi yok ✓). `movl` alias'ı label-aritmetiğini
+   reddettiği için ctx uzunlukları ADR/SUB ile runtime'da hesaplanır.
+
+**Run 3 (dby2.2) beklenti:** hook log satırları (`hook i/4: ...`) → carrier zaten yazılı →
+init'in ilk `epoll_wait` dönüşünde `/dev/df` → dfm0 → bootstrap zinciri. `/dev/df` VAR ama
+dfm0 YOK = insmod/çalıştı ya da kernel module yükü reddetti (MODULE_SIG_FORCE kapısı) —
+dfie0 yokluğu exec'in başarılı olduğunu gösterir → sıradaki adım docs/10 §5.1 policy-patch.

