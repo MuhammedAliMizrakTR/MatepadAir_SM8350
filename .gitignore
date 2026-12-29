@@ -27,3 +27,6 @@ __pycache__/
 
 # DirtyFrag fork (mitschud/DirtyFrag vendor, GPL-2.0) - ustteki genel desenleri as
 !dirtyfrag/**
+
+# pentest-lab artefaktları (kernel/rootfs binary'leri temp'te, kaynaklar commited)
+pentest-lab/rootfs/
