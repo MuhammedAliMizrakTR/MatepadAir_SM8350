@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.19-dby2.1
+
+`versionCode` 38, `versionName` 1.19-dby2.1. Two fixes from the first on-device run on the
+MatePad Air DBY2-W09, plus one fork policy change.
+
+### ko_target selection is probe-based and multi-candidate
+
+The first device run proved the write primitive end to end (crash_dump64 took all 1408
+splicehelper bytes, verified) and the 5.4 module row selection (KMI misread as 11 by the
+vendor property, still landed on android12-5.4 as designed) - then died on the carrier:
+`read_vendor at 0x0 got 0 bytes: open vendor file failed or read returned < 16 bytes`. The
+crash_dump64 bridge could not read /vendor/lib64/libbinderdebug.so on HOS - SELinux denial
+or an empty shipped stub; the log cannot tell them apart, and neither can this fork without
+the device. patch_ko() now builds an ordered candidate list and probes each one before use:
+
+1. the three upstream vendor libraries (kept first - on Samsung they pass and nothing ever
+   execs them),
+2. every other /vendor/lib64 file >= ko size, largest first,
+3. system files the app opens itself (use_helper=0): oatdump64/dexdiag/profman/dexdump in
+   the ART and runtime APEXes, then toybox and cat - the class proven working on DBY2-W09.
+
+The probe is a no-op roundtrip: read 16 bytes through the channel the finit_module will
+use, write those very bytes back through patch_file_cbc, read again, compare. Identical
+content, dirty page, zero change to the carrier. Size filtering (>= padded ko size) also
+removes the empty-stub class of failures outright.
+
+### Update pill retargeted, upstream update check removed
+
+checkForAppUpdate() queried mitschud/DirtyFrag releases/latest and pointed the "Update"
+pill at the original application; on this fork both are gone. The pill click and the About
+card's GitHub row now open MuhammedAliMizrakTR/MatepadAir_SM8350.
+
+
 ## 1.19-dby2
 
 `versionCode` 37, `versionName` 1.19-dby2. This is the MatePad Air fork of upstream 1.19: the

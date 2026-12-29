@@ -110,3 +110,36 @@ ksud (SU yöneticisinin libksud.so'sundan) → kök.
 Bu uygulama AYRI bir app olacak (helper destekli); bu fork koşu günlüğüyle hangi
 aşamada durduğunu raporlayıp yukarıdaki veriyi toplar. (Kullanıcı onayı: "daha sonra
 helper destekli root before first unlock app'i yazarız ok?")
+## 6. Cihaz testi 1 (2026-12-13) — sonuçlar ve carrier fix (1.19-dby2.1)
+
+İlk cihaz koşusu (DBY2-W09) logu üç şeyi KANITLADI, bir şeyi KIRDı:
+
+| Aşama | Log kanıtı | Sonuç |
+|---|---|---|
+| Yazma primitifi | `patched 1408 bytes to /apex/com.android.runtime/bin/crash_dump64` (verify dahil) | ✓ **CVE-2026-43284 gerçek cihazda çalışıyor** |
+| 5.4 modül seçimi | vendor release=11 misread → `android11 is not a module for kernel 5.4 (1 candidate) - taking the nearest one` → `Using KMI: android12-5.4` | ✓ tek-aday 5.4 satırı tam planlandığı gibi davrandı |
+| ko hedefi (carrier) | `read_vendor at 0x0 got 0 bytes: open vendor file failed or read returned < 16 bytes` | ✗ **crash_dump64 köprüsü `/vendor/lib64/libbinderdebug.so`'yu açamadı/okuyamadı** (HOS SELinux engeli YA DA boş stub — log ikisini ayırt etmez) |
+
+**Fix (dby2.1):** `detect_ko_target()` tek-adaydı ve carrier'ı hiç sınayıp doğrulamadan
+kullanıyordu. Yerine **çok-adaylı + probe-tabanlı** seçim:
+
+1. upstream 3 vendor lib (Samsung'da ilk sırada geçer — hiçbir şey onları exec etmez),
+2. `/vendor/lib64` enumerasyonu (app readdir başarılıysa; boyut desc, ko boyutu filtresi),
+3. **app'in KENDİ açtığı system dosyaları (`use_helper=0`)**: ART/runtime APEX araçları
+   (oatdump64, dexdiag, profman, dexdump) → toybox → cat — DBY2-W09'da KANITLANAN sınıf
+   (crash_dump64 aynı yolla yazıldı).
+
+Probe = no-op roundtrip: 16 byte oku (finit_module'in kullanacağı kanaldan) → aynı 16
+byte'ı `patch_file_cbc` ile geri yaz → tekrar oku → karşılaştır. İçerik değişmez, sayfa
+kirlenir; carrier açılabilirlik + yazılabilirlik kanıtlanır. Boyut filtresi (`>= ko`)
+boş-stub sınıfı hatalarını da keser. `setup()`'taki statik seçim `patch_ko`'ya taşındı;
+ko yolu artık shellcode'un okuduğu libcxx blob slotuna aday başına yazılıyor.
+
+**dby2.1'deki diğer değişiklik:** `checkForAppUpdate()` (mitschud releases/latest sorgusu +
+"Update" pill'i orijinal uygulamaya yönlendiren mesaj) KALDIRILDI; pill + About "Open GitHub"
+satırı `MuhammedAliMizrakTR/MatepadAir_SM8350`'e çevrildi.
+
+**Bir sonraki cihaz koşusunda beklenti:** vendor probeleri fail → system adayları probe'dan
+geçer (app-openable sınıf kanıtlandı) → `patch: <apex-araç> <- dfroot.ko` → chain devam.
+Takılırsa log'daki `ko_target probe i/N` satırları hangi adayın hangi kanalda düştüğünü
+gösterir.

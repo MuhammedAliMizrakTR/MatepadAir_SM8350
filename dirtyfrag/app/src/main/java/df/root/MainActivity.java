@@ -542,14 +542,14 @@ public class MainActivity extends Activity implements IReporter {
         // the title and ignore the toolbar's titleTextAppearance (breaks bold).
         // The framework Toolbar renders its own title via android:titleTextAppearance.
 
-        // Update check (SamSU-style): when GitHub has a newer release, the headline
-        // is covered by a lime pill reading "Update" and tapping that pill opens the
-        // releases page. No newer release, no pill - the header stays the plain word.
+        // Matepad fork: the upstream update check is gone on purpose - it queried
+        // mitschud/DirtyFrag releases and nagged this fork towards the original app.
+        // The pill (hidden unless showUpdatePill runs, which nothing calls now) is
+        // retargeted to our repository's releases page instead.
         binding.updatePill.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            openUrl("https://github.com/mitschud/DirtyFrag/releases");
+            openUrl("https://github.com/MuhammedAliMizrakTR/MatepadAir_SM8350/releases");
         });
-        mExec.execute(this::checkForAppUpdate);
 
         // Recovery / download mode: the pill left of the menu button. Pressing it opens the card
         // of facts behind the dot - the verdict the bootloader will reach for a download-mode
@@ -779,7 +779,7 @@ public class MainActivity extends Activity implements IReporter {
             ghRow.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
             ghRow.setOnClickListener(v2 -> {
                 v2.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                openUrl("https://github.com/mitschud/DirtyFrag");
+                openUrl("https://github.com/MuhammedAliMizrakTR/MatepadAir_SM8350");
             });
             box.addView(ghRow, new android.widget.LinearLayout.LayoutParams(
                     android.view.ViewGroup.LayoutParams.MATCH_PARENT, (int) (46 * md)));
@@ -1599,42 +1599,12 @@ public class MainActivity extends Activity implements IReporter {
     /** SamSU-style GitHub release check: the pill around the version turns
      *  green when the latest published release tag differs from this build's
      *  versionName. Silent on offline / rate-limit / API hiccups. */
-    private void checkForAppUpdate() {
-        try {
-            java.net.HttpURLConnection conn = (java.net.HttpURLConnection)
-                    new java.net.URL("https://api.github.com/repos/mitschud/DirtyFrag/releases/latest")
-                            .openConnection();
-            conn.setConnectTimeout(8000);
-            conn.setReadTimeout(8000);
-            conn.setRequestProperty("Accept", "application/vnd.github+json");
-            conn.setRequestProperty("User-Agent", "DirtyFrag");
-            if (conn.getResponseCode() != 200) return;
-            java.io.BufferedReader reader = new java.io.BufferedReader(
-                    new java.io.InputStreamReader(conn.getInputStream()));
-            StringBuilder body = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) body.append(line);
-            reader.close();
-            String tag = new org.json.JSONObject(body.toString()).optString("tag_name", "");
-            if (tag.isEmpty()) {
-                Log.i(TAG, "update check: empty tag_name");
-                return;
-            }
-            String latest = tag.replaceFirst("^[vV]", "").trim();
-            String mine;
-            try {
-                mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            } catch (Exception e) {
-                return;
-            }
-            if (latest.equalsIgnoreCase(mine)) return;
-            Log.i(TAG, "update check: update available (latest=" + latest + ")");
-            mMain.post(this::showUpdatePill);
-        } catch (Exception e) {
-            Log.i(TAG, "update check failed: " + e);
-        }
-    }
-
+    /* checkForAppUpdate() was removed in this fork: it fetched
+     * mitschud/DirtyFrag releases/latest and showed the "Update" pill, which
+     * pointed users at the original application. showUpdatePill() stays (the
+     * pill view and its click handler are retargeted to this fork's repo) but
+     * nothing calls it any more.
+     */
     /**
      * Paints the toolbar dot from the best answer available. The vault itself wins when a su
      * grant let D2Writer read it: those three bytes are exactly what the bootloader weighs

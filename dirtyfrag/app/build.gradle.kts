@@ -18,11 +18,12 @@ android {
         // dfroot-android12-5.10.ko. See the 1.18 section of CHANGELOG.md.
         minSdk = 31
         targetSdk = 37
-        // 1.19-dby2 / 37: upstream 1.19 + the Huawei MatePad Air DBY2-W09 5.4 qgki module row
-        // (dfroot-huawei-5.4.ko, see docs/10). Our release workflow does not scrape CHANGELOG,
-        // but the section still exists there so `## <version>` stays in step with the file.
-        versionCode = 37
-        versionName = "1.19-dby2"
+        // 1.19-dby2.1 / 38: upstream 1.19 + the Huawei MatePad Air DBY2-W09 5.4 qgki module row
+        // (dfroot-huawei-5.4.ko) + probe-based ko_target selection after the first on-device
+        // run (see docs/10 section 6). Our release workflow does not scrape CHANGELOG, but the
+        // section still exists there so `## <version>` stays in step with the file.
+        versionCode = 38
+        versionName = "1.19-dby2.1"
 
         ndk {
             abiFilters += listOf("arm64-v8a")

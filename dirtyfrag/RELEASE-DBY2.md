@@ -1,8 +1,10 @@
 # DirtyFrag — MatePad Air DBY2-W09 sürümü
 
-mitschud/DirtyFrag v1.19 çatalı; tek işlevsel fark: **Huawei MatePad Air
-DBY2-W09 (HOS 4.2, kernel `5.4.86-qgki-g34d3f879d760-dirty`)** için
-`dfroot-huawei-5.4.ko` satırı.
+mitschud/DirtyFrag v1.19 çatalı. Farklar: **Huawei MatePad Air DBY2-W09
+(HOS 4.2, kernel `5.4.86-qgki-g34d3f879d760-dirty`)** için `dfroot-huawei-5.4.ko`
+satırı; **probe-tabanlı ko hedefi seçimi** (dby2.1 — ilk cihaz koşusunun carrier
+hatası için); **upstream güncelleme kontrolü kaldırıldı**, GitHub linkleri bu
+depoya çevrildi.
 
 ## Kurulum
 1. ÖNEMLİ: Upstream DirtyFrag APK'sı kuruluysa **önce kaldır** (imza farklı).
@@ -14,6 +16,8 @@ DBY2-W09 (HOS 4.2, kernel `5.4.86-qgki-g34d3f879d760-dirty`)** için
 ## Uyarılar
 - Root **geçicidir**: yeniden başlatınca tamamen kaybolur (kurtarma yolu da bu).
 - Cihaz kerneli `5.4.86-qgki` değilse çalışmaz (koşu günlüğü seçimi basar).
+- dby2.1: ko hedefi artık koşu sırasında probe'lanır — log `ko_target probe i/N`
+  satırlarını basar; carrier açılamazsa sıradaki aday denenir.
 - `MODULE_SIG_FORCE=y` + `CAP_SYS_MODULE` kapıları cihazda doğrulanmadı;
   koşu günlüğü hangi aşamada durduğunu gösterir (bkz. docs/10).
 - Denemeden önce HiSuite yedeğin güncel olsun.
