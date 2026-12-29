@@ -39,10 +39,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
+      # ubuntu-latest'te Android SDK onkurulu (ANDROID_HOME); setup-android adimi
+      # gerekli degildi ve bir kez hata verdi — dogrudan sdkmanager kullan.
       - name: Install SDK pieces
         run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" "cmake;3.22.1" "ndk;28.0.13004108"
 
