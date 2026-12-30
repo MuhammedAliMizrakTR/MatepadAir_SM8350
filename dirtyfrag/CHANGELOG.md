@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.20-dby2.3
+
+`versionCode` 40, `versionName` 1.20-dby2.3. The device panic from 1.19-dby2.2 is root-caused
+and the fix is validated end to end in an offline lab before touching the device again.
+
+### What panicked 1.19-dby2.2
+
+The carrier blob was 896 B (+16 B trampoline) but the libc.so slack the carrier page had was
+592 B: the final tail of the blob spilled past the page, the write landed half garbage and the
+next instruction fetch executed corrupted bytes - hard reset, no log. No amount of in-place
+debugging can ever be safe at that size margin, so 1.20-dby2.3 shrinks the blob to **448 B**:
+the SELinux attribute/exec-context writes are dropped (init keeps cap_sys_module, and every
+failed execve falls through to the next static insmod path), the three insmod candidates are
+`exec_try` macro expansions instead of hand-rolled sequences, and the register save area only
+keeps x0-x9.
+
+### The chain is now lab-proven (pentest-lab, UML 5.4.86)
+
+All device-risky steps moved to a User-Mode Linux host running the device's exact kernel
+version, 5.4.86, with an untouched esp_input. Results (logs in `pentest-lab/logs/`):
+
+- **P1 CANARY PASS** - the ESP decrypt writes a file page in place through the
+  cloned=0/nonlinear=1 skip_cow path (the same primitive the carrier write uses).
+- **CHAIN COMPLETE: root achieved in UML 5.4.86** - hook (E9 trampoline over a 5-byte NOP
+  stub) -> payload (uid 0, /dev/df mutex) -> fork -> execve insmod-mini -> finit_module OK
+  (unsigned, taint) -> kallsyms_lookup_name resolved -> call_usermodehelper staged the
+  /dev/dfm0/1/5/6 bootstrap markers.
+- **sig_enforce negative path** - `module.sig_enforce=1`: "Loading of unsigned module is
+  rejected", finit_module returns EPERM, the /dev/dfie0 fail marker appears; the primitive
+  and the hook still work. The app's fail-marker reporting path is what a locked-down device
+  would hit.
+- The lab caught five classes of bug the device could never have shown a clean diagnostic for
+  (zero XFRM lifetimes expire the SA before the first packet; GOT/GLOB_DAT relocs need a
+  fully self-contained payload; a MAP_PRIVATE write into the cave hides the patched page from
+  the running process; lld merges `.text.cave` into `.text` and -O2 inlines the hook site;
+  devtmpfs does not support O_CREAT for the /dev/df mutex). All are fixed in code now, and
+  each has a permanent fix note in docs/11.
+
+Device trials stay paused; this release ships the slim blob plus the lab-validated logic.
+
 ## 1.19-dby2.2
 
 `versionCode` 39, `versionName` 1.19-dby2.2. The second on-device run got all the way to the
