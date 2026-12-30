@@ -7,7 +7,7 @@ and the fix is validated end to end in an offline lab before touching the device
 
 ### What panicked 1.19-dby2.2
 
-The carrier blob was 896 B (+16 B trampoline) but the libc.so slack the carrier page had was
+The carrier blob was 892 B (896 B with its 4-byte length word, plus the 16 B trampoline) but the libc.so slack the carrier page had was
 592 B: the final tail of the blob spilled past the page, the write landed half garbage and the
 next instruction fetch executed corrupted bytes - hard reset, no log. No amount of in-place
 debugging can ever be safe at that size margin, so 1.20-dby2.3 shrinks the blob to **448 B**:
@@ -23,14 +23,19 @@ version, 5.4.86, with an untouched esp_input. Results (logs in `pentest-lab/logs
 
 - **P1 CANARY PASS** - the ESP decrypt writes a file page in place through the
   cloned=0/nonlinear=1 skip_cow path (the same primitive the carrier write uses).
-- **CHAIN COMPLETE: root achieved in UML 5.4.86** - hook (E9 trampoline over a 5-byte NOP
-  stub) -> payload (uid 0, /dev/df mutex) -> fork -> execve insmod-mini -> finit_module OK
-  (unsigned, taint) -> kallsyms_lookup_name resolved -> call_usermodehelper staged the
-  /dev/dfm0/1/5/6 bootstrap markers.
+- **CHAIN COMPLETE** (lab marker text; the lab proves the MECHANISM chain, not an LPE -
+  every lab process runs as root) - hook (E9 trampoline over a 5-byte NOP stub) -> payload
+  (uid 0 guard, /dev/df mutex) -> fork -> execve insmod-mini -> finit_module loads the module
+  (init runs: kallsyms_lookup_name resolved, call_usermodehelper stages the
+  /dev/dfm0/1/5/6 bootstrap markers; the module init then returns -ENODEV on purpose =
+  self-unload, device parity - so finit_module reports ENODEV, which is the SUCCESS path)
 - **sig_enforce negative path** - `module.sig_enforce=1`: "Loading of unsigned module is
-  rejected", finit_module returns EPERM, the /dev/dfie0 fail marker appears; the primitive
-  and the hook still work. The app's fail-marker reporting path is what a locked-down device
-  would hit.
+  rejected", finit_module returns **EKEYREJECTED** ("Key was rejected by service"), insmod-mini
+  writes the /dev/dfie0 fail marker and the init watcher prints "every insmod exec path
+  failed"; the primitive and the hook still work. The fail-marker emission was added to
+  insmod-mini after the first sig_enforce boot showed the rejection without any marker
+  (execve succeeds, so the payload's exec-failed marker never fires - a real design gap this
+  release fixes in the lab chain; a device-side blob follow-up is noted in docs/11).
 - The lab caught five classes of bug the device could never have shown a clean diagnostic for
   (zero XFRM lifetimes expire the SA before the first packet; GOT/GLOB_DAT relocs need a
   fully self-contained payload; a MAP_PRIVATE write into the cave hides the patched page from
