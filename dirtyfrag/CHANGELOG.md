@@ -625,3 +625,17 @@ Based on upstream DFRoot 3.3 (upstream 3.0 - 3.3 merged into this fork).
 
 ## Earlier
 See the release notes on the releases page.
+
+### Release asset verification (2026-12-30)
+
+- v1.20-dby2.3 was re-pinned to the merge commit (main `f122c5f`, PRs #20/#21) and rebuilt
+  by CI with an idempotent publish step (release refresh = force-push tag, asset replaced
+  with `gh release upload --clobber`).
+- **Current asset sha256: `9af905ed4e3dad92ec2de370f28d81f71adb8e9cc350ff6a24b98bf3a5294990`**
+  (318,729 B, versionCode 40 / versionName 1.20-dby2.3). The first tag build (same app
+  source, independently verified by the external cross-check as `d5c0cf7e...9683`) is
+  superseded; both builds are same-size but not byte-identical (APK zip timestamps are
+  nondeterministic - reproducible-build configuration is a follow-up).
+- Known issue tracked: `dirtyfrag/app/keystore.jks` is committed with the password in
+  build.gradle.kts (original project design). Migration plan: GitHub secrets + env
+  override in gradle with committed-file fallback, then drop the file from the repo.
