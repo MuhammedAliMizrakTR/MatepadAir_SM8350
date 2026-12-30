@@ -24,3 +24,20 @@ signing.properties
 # Python cache
 __pycache__/
 *.pyc
+
+# DirtyFrag fork (mitschud/DirtyFrag vendor, GPL-2.0) - ustteki genel desenleri as
+!dirtyfrag/**
+
+# pentest-lab artefaktları (kernel/rootfs binary'leri temp'te, kaynaklar commited)
+pentest-lab/rootfs/
+
+# pentest-lab derleme ciktilari (kaynaklar commit edilir; build.sh+mkinitramfs.py ile uretilir)
+pentest-lab/initramfs/bin/
+pentest-lab/initramfs/init
+pentest-lab/initramfs/init-umh
+pentest-lab/initramfs/dfroot-uml.ko
+pentest-lab/.*.cmd
+pentest-lab/*.mod
+pentest-lab/*.mod.c
+pentest-lab/Module.symvers
+pentest-lab/modules.order

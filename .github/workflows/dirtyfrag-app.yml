@@ -1,0 +1,98 @@
+name: DirtyFrag App
+
+# mitschud/DirtyFrag fork (dirtyfrag/) — MatePad Air DBY2-W09 5.4 qgki modül satırı ile.
+# Upstream'in build-lkms DDK matrisi yok: .ko dosyaları commited
+# (dfroot-huawei-5.4.ko docs/10'daki offline hattan, diğerleri upstream'den).
+
+on:
+  push:
+    branches: ['arena/**', 'main', 'master']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ko-select-tests:
+    name: Native selection logic tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run tests/ko_select_test.c
+        run: |
+          cc -std=gnu11 -Wall -Wextra -Werror -I dirtyfrag/app/src/main/jni \
+             dirtyfrag/tests/ko_select_test.c -o /tmp/ko_select_test
+          /tmp/ko_select_test
+
+  build-apk:
+    name: Build APK (release)
+    runs-on: ubuntu-latest
+    needs: ko-select-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # ubuntu-latest'te Android SDK onkurulu (ANDROID_HOME); setup-android adimi
+      # gerekli degildi ve bir kez hata verdi — dogrudan sdkmanager kullan.
+      - name: Install SDK pieces
+        run: |
+          set -o pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          SDKM="$(command -v sdkmanager || find "$ANDROID_HOME" -name sdkmanager | head -1)"
+          echo "sdkmanager: ${SDKM:-MISSING}"
+          ls "$ANDROID_HOME/cmdline-tools" 2>/dev/null || echo "no cmdline-tools dir"
+          [ -n "$SDKM" ] || { echo "::error::sdkmanager bulunamadi ANDROID_HOME=$ANDROID_HOME"; exit 1; }
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platform-tools" "platforms;android-37.0" "build-tools;36.0.0" "cmake;3.22.1" "ndk;28.0.13004108" 2>&1 | tee /tmp/sdk.log
+          RC=${PIPESTATUS[0]}
+          if [ "$RC" -ne 0 ]; then
+            TAIL="$(tail -8 /tmp/sdk.log | tr '\n' '|' | cut -c1-2000)"
+            echo "::error::SDKMANAGER rc=$RC $TAIL"
+            exit "$RC"
+          fi
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release APK
+        working-directory: dirtyfrag
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle.log || {
+            RC=$?
+            EXCERPT="$(grep -A25 'FAILURE:' /tmp/gradle.log | head -30 || tail -12 /tmp/gradle.log)"
+            EXCERPT="$(printf '%s' "$EXCERPT" | tr '\n' '|' | cut -c1-3000)"
+            echo "::error::GRADLE rc=$RC [assembleRelease] $EXCERPT"
+            exit $RC
+          }
+
+      - name: Verify APK exists
+        run: |
+          ls -l dirtyfrag/app/build/outputs/apk/release/dirtyfrag.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DirtyFrag-DBY2W09
+          path: dirtyfrag/app/build/outputs/apk/release/dirtyfrag.apk
+
+      - name: Stage release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          cp dirtyfrag/app/build/outputs/apk/release/dirtyfrag.apk "DirtyFrag-${GITHUB_REF_NAME}.apk"
+          ls -l DirtyFrag-*.apk
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "DirtyFrag-${GITHUB_REF_NAME}.apk" \
+            --title "DirtyFrag ${GITHUB_REF_NAME} (DBY2-W09)" \
+            --notes-file dirtyfrag/RELEASE-DBY2.md
