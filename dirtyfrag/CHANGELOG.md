@@ -36,6 +36,13 @@ version, 5.4.86, with an untouched esp_input. Results (logs in `pentest-lab/logs
   insmod-mini after the first sig_enforce boot showed the rejection without any marker
   (execve succeeds, so the payload's exec-failed marker never fires - a real design gap this
   release fixes in the lab chain; a device-side blob follow-up is noted in docs/11).
+  A second cross-check hardened it: the -ENODEV self-unload exemption is now
+  sentinel-gated (the module prints a unique dmesg sentinel on success; ENODEV is only
+  exempt when that sentinel is visible in the kernel ring buffer, otherwise it produces
+  the fail marker - no silent false-negative), every other errno is a fail-safe marker
+  (the dby2.4 rule: exit != 0 -> dfie0), and /dev/dfm* vs /dev/dfie0 are single-writer
+  mutually exclusive by construction. Proven as lab43 (clean chain, 0x dfie0) and lab44
+  (sig_enforce -> EKEYREJECTED -> dfie0 -> watcher marker).
 - The lab caught five classes of bug the device could never have shown a clean diagnostic for
   (zero XFRM lifetimes expire the SA before the first packet; GOT/GLOB_DAT relocs need a
   fully self-contained payload; a MAP_PRIVATE write into the cave hides the patched page from
